@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   BookOpen,
-  BookOpenText,
   History,
   Home,
   Info,
@@ -20,6 +19,7 @@ import {
   Sun,
   X,
 } from 'lucide-react';
+import StudyBuddyLogo from '@/components/StudyBuddyLogo';
 import { useApp } from '@/components/AppProvider';
 
 const THEME_LABELS = {
@@ -84,8 +84,8 @@ export default function Header() {
           onClick={() => setMobileMenuOpen(false)}
           className="group inline-flex shrink-0 items-center gap-2.5 rounded-xl py-0.5 text-[var(--ink-primary)] transition-opacity hover:opacity-90"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#6d28d9] to-[#8b5cf6] text-white shadow-sm">
-            <BookOpenText className="h-5 w-5" aria-hidden="true" />
+          <span className="flex h-9 w-10 items-center justify-center text-[var(--ink-primary)] transition-transform duration-200 group-hover:scale-105">
+            <StudyBuddyLogo className="h-8 w-10" />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="flex items-center gap-1.5 font-heading text-lg font-extrabold tracking-tight">

@@ -1,14 +1,14 @@
 import Link from 'next/link';
-import { BookOpenText } from 'lucide-react';
+import StudyBuddyLogo from '@/components/StudyBuddyLogo';
 
 export default function Footer() {
   return (
     <footer className="mt-4 border-t border-[var(--border-paper)] bg-[var(--bg-paper)]">
       <div className="page-shell grid grid-cols-1 gap-6 py-7 sm:grid-cols-3">
         <div className="space-y-2.5">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-white">
-              <BookOpenText className="h-4 w-4" aria-hidden="true" />
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <span className="flex h-7 w-8 items-center justify-center text-[var(--ink-primary)]">
+              <StudyBuddyLogo className="h-[26px] w-8" />
             </span>
             <span className="font-heading text-base font-extrabold text-[var(--ink-primary)]">
               StudyBuddy AI

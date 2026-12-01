@@ -1,12 +1,13 @@
 import Link from 'next/link';
-import { ArrowLeft, BookOpenText } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import StudyBuddyLogo from '@/components/StudyBuddyLogo';
 
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-lg px-4 py-10 sm:px-6">
       <section className="studio-card rounded-3xl p-8 text-center">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-ink)]">
-          <BookOpenText className="h-6 w-6" aria-hidden="true" />
+        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--ink-primary)]">
+          <StudyBuddyLogo className="h-7 w-9" />
         </div>
         <p className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
           Halaman 404
