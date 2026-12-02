@@ -236,10 +236,10 @@ export default function FreeChatWorkspace() {
     }
   }, [input]);
 
-  const activeSession =
-    selectedSessionId === 'new'
-      ? null
-      : sessions.find((s) => s.id === selectedSessionId) || sessions[0] || null;
+  // Buka halaman chat selalu dalam keadaan kosong baru; obrolan lama tetap ada di sidebar riwayat
+  const activeSession = selectedSessionId
+    ? sessions.find((s) => s.id === selectedSessionId) || null
+    : null;
 
   const messages = activeSession?.messages || [];
 
@@ -250,7 +250,7 @@ export default function FreeChatWorkspace() {
   }, [messages.length, isLoading]);
 
   function handleNewChat() {
-    setSelectedSessionId('new');
+    setSelectedSessionId('');
     setInput('');
     setAttachedImage(null);
     setError('');
@@ -267,7 +267,7 @@ export default function FreeChatWorkspace() {
     const next = sessions.filter((s) => s.id !== id);
     writeSessions(next);
     if (activeSession?.id === id) {
-      setSelectedSessionId(next[0]?.id || 'new');
+      setSelectedSessionId('');
     }
   }
 
