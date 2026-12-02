@@ -1,10 +1,16 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import StudyBuddyLogo from '@/components/StudyBuddyLogo';
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname === '/tanya-ai') return null;
+
   return (
     <footer className="mt-4 border-t border-[var(--border-paper)] bg-[var(--bg-paper)]">
-      <div className="page-shell grid grid-cols-1 gap-6 py-7 sm:grid-cols-3">
+      <div className="page-shell grid grid-cols-1 gap-6 py-6 sm:grid-cols-3">
         <div className="space-y-2.5">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <span className="flex h-7 w-8 items-center justify-center text-[var(--ink-primary)]">

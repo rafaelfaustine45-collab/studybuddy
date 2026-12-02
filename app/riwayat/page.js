@@ -137,8 +137,8 @@ export default function RiwayatPage() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-8 sm:px-6">
-        <section className="studio-card rounded-3xl p-6 text-center sm:p-8">
+      <div className="mx-auto flex min-h-[calc(100vh-23rem)] max-w-xl items-center px-4 py-8 sm:px-6">
+        <section className="studio-card w-full rounded-3xl p-6 text-center sm:p-8">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-ink)]">
             <History className="h-7 w-7" aria-hidden="true" />
           </div>

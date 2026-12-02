@@ -13,7 +13,6 @@ import {
   LogOut,
   Menu,
   MessagesSquare,
-  Monitor,
   Moon,
   Sparkles,
   Sun,
@@ -21,12 +20,6 @@ import {
 } from 'lucide-react';
 import StudyBuddyLogo from '@/components/StudyBuddyLogo';
 import { useApp } from '@/components/AppProvider';
-
-const THEME_LABELS = {
-  system: 'Tema: Ikut sistem (klik untuk mode terang)',
-  light: 'Tema: Terang (klik untuk mode gelap)',
-  dark: 'Tema: Gelap (klik untuk ikut sistem)',
-};
 
 const NAV_LINKS = [
   { href: '/', label: 'Beranda', icon: Home },
@@ -41,7 +34,6 @@ export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const {
-    theme,
     cycleTheme,
     user,
     authLoading,
@@ -130,15 +122,15 @@ export default function Header() {
           <button
             type="button"
             onClick={cycleTheme}
-            aria-label={THEME_LABELS[theme] || 'Ganti tema'}
-            title={THEME_LABELS[theme] || 'Ganti tema'}
+            aria-label="Ganti tema terang atau gelap"
+            title="Ganti tema terang atau gelap"
             className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-muted)]"
           >
-            {theme === 'light' && <Sun className="h-4 w-4 text-amber-500" aria-hidden="true" />}
-            {theme === 'dark' && <Moon className="h-4 w-4 text-violet-400" aria-hidden="true" />}
-            {theme === 'system' && <Monitor className="h-4 w-4" aria-hidden="true" />}
+            <Sun className="h-4 w-4 text-amber-500 dark:hidden" aria-hidden="true" />
+            <Moon className="hidden h-4 w-4 text-violet-400 dark:inline" aria-hidden="true" />
             <span className="hidden lg:inline">
-              {theme === 'light' ? 'Terang' : theme === 'dark' ? 'Gelap' : 'Otomatis'}
+              <span className="dark:hidden">Terang</span>
+              <span className="hidden dark:inline">Gelap</span>
             </span>
           </button>
 

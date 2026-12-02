@@ -77,7 +77,7 @@ export default function ContohPage() {
               onClick={() => setMapelFilter(m)}
               className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                 mapelFilter === m
-                  ? 'bg-[var(--stabilo)] text-[var(--stabilo-ink)]'
+                  ? 'bg-[var(--accent)] text-white shadow-xs'
                   : 'border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
               }`}
             >

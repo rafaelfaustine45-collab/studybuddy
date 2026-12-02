@@ -6,12 +6,10 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
-  Bot,
   Check,
   Copy,
   ImagePlus,
   MessageSquarePlus,
-  MessagesSquare,
   RefreshCw,
   Send,
   Sparkles,
@@ -20,6 +18,8 @@ import {
   X,
 } from 'lucide-react';
 import ChatMessageContent from '@/components/ChatMessageContent';
+import StudyBuddyLogo from '@/components/StudyBuddyLogo';
+import SubjectSelect from '@/components/SubjectSelect';
 import { ALLOWED_JENJANG, ALLOWED_MAPEL, validateNoteInput } from '@/lib/validation';
 
 const STORAGE_KEY = 'studybuddy-free-chats-v1';
@@ -225,6 +225,16 @@ export default function FreeChatWorkspace() {
 
   const fileInputRef = useRef(null);
   const bottomRef = useRef(null);
+  const composerRef = useRef(null);
+
+  useEffect(() => {
+    const el = composerRef.current;
+    if (!el) return;
+    el.style.height = '';
+    if (input) {
+      el.style.height = `${Math.min(el.scrollHeight, 144)}px`;
+    }
+  }, [input]);
 
   const activeSession =
     selectedSessionId === 'new'
@@ -457,24 +467,24 @@ export default function FreeChatWorkspace() {
   }
 
   return (
-    <div className="page-shell py-4 sm:py-5">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+    <div className="page-shell py-2.5 sm:py-3.5">
+      <div className="grid grid-cols-1 gap-4 lg:h-[calc(100dvh-5.95rem)] lg:grid-cols-12 lg:gap-5">
         {/* SIDEBAR OBROLAN (Desktop) */}
         <aside
           aria-label="Daftar obrolan"
-          className="hidden space-y-3 lg:col-span-3 lg:block"
+          className="hidden lg:col-span-3 lg:flex lg:h-full lg:min-h-0 lg:flex-col lg:gap-3"
         >
           <button
             type="button"
             onClick={handleNewChat}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)]"
+            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)]"
           >
             <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
             <span>Obrolan Baru</span>
           </button>
 
-          <div className="studio-card space-y-2 rounded-2xl p-3">
-            <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+          <div className="studio-card flex min-h-0 flex-1 flex-col space-y-2 rounded-2xl p-3">
+            <p className="shrink-0 px-2 text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
               Riwayat Obrolan Lokal
             </p>
             {sessions.length === 0 ? (
@@ -482,7 +492,7 @@ export default function FreeChatWorkspace() {
                 Obrolanmu otomatis tersimpan di browser ini.
               </p>
             ) : (
-              <ul className="max-h-[380px] space-y-1 overflow-y-auto lg:max-h-[calc(100vh-22rem)]">
+              <ul className="min-h-0 flex-1 space-y-1 overflow-y-auto">
                 {sessions.map((s) => {
                   const isActive = activeSession?.id === s.id;
                   return (
@@ -516,7 +526,7 @@ export default function FreeChatWorkspace() {
             )}
           </div>
 
-          <div className="studio-card rounded-2xl p-4 text-xs">
+          <div className="studio-card shrink-0 rounded-2xl p-4 text-xs">
             <p className="font-heading font-bold text-[var(--ink-primary)]">
               Punya catatan panjang?
             </p>
@@ -536,17 +546,17 @@ export default function FreeChatWorkspace() {
         {/* AREA CHAT UTAMA */}
         <section
           aria-label="Ruang tanya AI bebas"
-          className="studio-card flex min-h-[560px] flex-col overflow-hidden rounded-2xl lg:col-span-9 lg:h-[calc(100vh-6.75rem)]"
+          className="studio-card flex h-[calc(100dvh-5.75rem)] min-h-[460px] flex-col overflow-hidden rounded-2xl lg:col-span-9 lg:h-full"
         >
           {/* Header Chat + Pengaturan Gaya AI (2 baris rapi) */}
           <div className="space-y-2.5 border-b border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-4 py-3 sm:px-5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6d28d9] to-[#8b5cf6] text-white">
-                  <MessagesSquare className="h-4 w-4" aria-hidden="true" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper)] text-[var(--ink-primary)] shadow-2xs">
+                  <StudyBuddyLogo className="h-6 w-7" />
                 </span>
                 <div>
-                  <h1 className="font-heading text-sm font-extrabold text-[var(--ink-primary)] sm:text-base">
+                  <h1 className="font-heading text-base font-extrabold text-[var(--ink-primary)] sm:text-lg">
                     Tanya AI Bebas
                   </h1>
                   <p className="text-[11px] text-[var(--ink-muted)]">
@@ -578,18 +588,18 @@ export default function FreeChatWorkspace() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <select
-                aria-label="Fokus mata pelajaran"
+              <SubjectSelect
+                id="chat-mapel"
+                ariaLabel="Fokus mata pelajaran"
                 value={mapel}
-                onChange={(e) => setMapel(e.target.value)}
-                className="h-8 rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-2.5 text-[11px] font-semibold text-[var(--ink-primary)]"
-              >
-                {ALLOWED_MAPEL.map((item) => (
-                  <option key={item} value={item}>
-                    {item === 'Umum' ? 'Topik Bebas' : item}
-                  </option>
-                ))}
-              </select>
+                options={ALLOWED_MAPEL.map((item) => ({
+                  value: item,
+                  label: item === 'Umum' ? 'Topik Bebas' : item,
+                }))}
+                onChange={setMapel}
+                buttonClassName="h-8 border border-[var(--border-paper)] bg-[var(--bg-paper)] px-2.5 text-[11px] hover:bg-[var(--bg-muted)]"
+                menuWidthClassName="min-w-[175px]"
+              />
 
               <div className="inline-flex rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] p-0.5">
                 {ALLOWED_JENJANG.map((j) => (
@@ -663,8 +673,8 @@ export default function FreeChatWorkspace() {
           <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
             {messages.length === 0 ? (
               <div className="mx-auto flex max-w-3xl flex-col items-center justify-center py-4 text-center sm:py-6">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-ink)]">
-                  <Sparkles className="h-7 w-7" aria-hidden="true" />
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] text-[var(--ink-primary)] shadow-xs">
+                  <StudyBuddyLogo className="h-8 w-10" />
                 </div>
                 <h2 className="font-heading text-xl font-extrabold text-[var(--ink-primary)] sm:text-2xl">
                   Halo! Mau tanya atau ngobrol soal apa?
@@ -702,8 +712,8 @@ export default function FreeChatWorkspace() {
                     }`}
                   >
                     {!isUser && (
-                      <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-white">
-                        <Bot className="h-4 w-4" aria-hidden="true" />
+                      <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper)] text-[var(--ink-primary)] shadow-2xs">
+                        <StudyBuddyLogo className="h-4 w-5" />
                       </span>
                     )}
 
@@ -785,8 +795,8 @@ export default function FreeChatWorkspace() {
 
             {isLoading && (
               <div className="flex items-start gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-white">
-                  <Bot className="h-4 w-4 animate-pulse" aria-hidden="true" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
+                  <StudyBuddyLogo className="h-4 w-5 animate-pulse" />
                 </span>
                 <div className="rounded-2xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-4 py-3 text-xs font-medium text-[var(--ink-muted)]">
                   StudyBuddy AI sedang berpikir…
@@ -863,14 +873,15 @@ export default function FreeChatWorkspace() {
               </button>
 
               <textarea
+                ref={composerRef}
                 rows={1}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={isLoading}
-                placeholder="Tanya apa saja di sini... (Enter untuk kirim, Shift+Enter baris baru)"
+                placeholder="Tanya apa saja di sini..."
                 aria-label="Ketik pertanyaan atau pesan untuk StudyBuddy AI"
-                className="max-h-36 min-h-[44px] flex-1 resize-y rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+                className="max-h-36 min-h-[44px] flex-1 resize-none overflow-y-auto rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2.5 text-sm leading-5 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
               />
 
               <button
@@ -886,7 +897,8 @@ export default function FreeChatWorkspace() {
             </div>
 
             <p className="mt-1.5 text-[11px] text-[var(--ink-muted)]">
-              Tips: jangan kirim data pribadi seperti NIK atau kata sandi.
+              <span className="hidden sm:inline">Enter untuk kirim, Shift+Enter baris baru · </span>
+              Jangan kirim data pribadi seperti NIK atau kata sandi.
             </p>
           </div>
         </section>

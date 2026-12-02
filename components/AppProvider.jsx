@@ -115,10 +115,11 @@ export function AppProvider({ children }) {
   }, []);
 
   const cycleTheme = useCallback(() => {
-    const order = ['system', 'light', 'dark'];
-    const next = order[(order.indexOf(theme) + 1) % order.length];
-    setTheme(next);
-  }, [theme, setTheme]);
+    const isCurrentlyDark =
+      typeof document !== 'undefined' &&
+      document.documentElement.classList.contains('dark');
+    setTheme(isCurrentlyDark ? 'light' : 'dark');
+  }, [setTheme]);
 
   // Pantau sesi login Google via Supabase Auth
   useEffect(() => {
