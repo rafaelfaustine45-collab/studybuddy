@@ -18,26 +18,38 @@ export default function HeroPreview() {
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="studio-card relative overflow-hidden rounded-2xl p-4 sm:p-5">
-      {/* Header kartu demo */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-paper)] pb-3">
+    <div className="studio-card relative overflow-hidden rounded-3xl">
+      {/* Bar jendela studio atas */}
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-4 py-2.5 sm:px-5">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+        </div>
+        <span className="text-[11px] font-bold text-[var(--ink-secondary)]">
+          Pratinjau Interaktif · IPA SMP
+        </span>
+        <span className="rounded-full bg-[var(--stabilo)] px-2.5 py-0.5 text-[10px] font-extrabold text-[var(--stabilo-ink)]">
+          Siap &lt; 6 detik
+        </span>
+      </div>
+
+      <div className="p-4 sm:p-5">
+      {/* Sub-header materi */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pb-1">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-ink)]">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
             <p className="font-heading text-xs font-bold text-[var(--ink-primary)]">
-              Pratinjau Interaktif · IPA SMP
+              Materi: Fotosintesis pada Tumbuhan
             </p>
             <p className="text-[11px] text-[var(--ink-muted)]">
-              Materi: Fotosintesis pada Tumbuhan
+              Klik tab di bawah untuk mencoba langsung
             </p>
           </div>
         </div>
-
-        <span className="rounded-full bg-[var(--stabilo)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--stabilo-ink)]">
-          Siap dalam 6 detik
-        </span>
       </div>
 
       {/* Tab Mini */}
@@ -188,6 +200,7 @@ export default function HeroPreview() {
           <span>Buka versi penuh</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
+      </div>
       </div>
     </div>
   );

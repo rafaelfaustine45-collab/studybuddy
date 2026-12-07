@@ -21,6 +21,7 @@ import ChatMessageContent from '@/components/ChatMessageContent';
 import StudyBuddyLogo from '@/components/StudyBuddyLogo';
 import SubjectSelect from '@/components/SubjectSelect';
 import { ALLOWED_JENJANG, ALLOWED_MAPEL, validateNoteInput } from '@/lib/validation';
+import { recordStudyAction } from '@/lib/gamification';
 
 const STORAGE_KEY = 'studybuddy-free-chats-v1';
 const STORAGE_EVENT = 'studybuddy-chats-change';
@@ -364,6 +365,7 @@ export default function FreeChatWorkspace() {
         withReply,
         ...readSessions().filter((s) => s.id !== sessionSnapshot.id),
       ]);
+      recordStudyAction('ask');
     } catch {
       setError('Gagal terhubung ke server AI. Periksa koneksimu.');
     } finally {

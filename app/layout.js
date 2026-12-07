@@ -1,6 +1,7 @@
 import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { AppProvider } from '@/components/AppProvider';
+import { StudyToolsProvider } from '@/components/StudyToolsProvider';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getSiteUrl } from '@/lib/site-url';
@@ -58,9 +59,11 @@ export default function RootLayout({ children }) {
           {THEME_INIT_SCRIPT}
         </Script>
         <AppProvider>
-          <Header />
-          <main className="w-full flex-1">{children}</main>
-          <Footer />
+          <StudyToolsProvider>
+            <Header />
+            <main className="w-full flex-1">{children}</main>
+            <Footer />
+          </StudyToolsProvider>
         </AppProvider>
       </body>
     </html>

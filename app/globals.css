@@ -235,6 +235,25 @@
   scrollbar-width: none;
 }
 
+@keyframes scanSweep {
+  0%, 100% {
+    top: 8%;
+  }
+  50% {
+    top: 86%;
+  }
+}
+
+.laser-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), #bef264, var(--accent), transparent);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.75);
+  animation: scanSweep 2.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flashcard-inner {
     transition: none;

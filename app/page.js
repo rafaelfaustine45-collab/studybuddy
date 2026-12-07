@@ -1,59 +1,24 @@
 import Link from 'next/link';
 import {
   ArrowRight,
-  Baby,
   BookMarked,
-  Camera,
   CheckCircle2,
-  FileText,
   GraduationCap,
-  HelpCircle,
-  Layers,
   MessagesSquare,
   ShieldCheck,
   Sparkles,
+  XCircle,
   Zap,
 } from 'lucide-react';
 import HeroPreview from '@/components/HeroPreview';
+import FeatureExplorer from '@/components/FeatureExplorer';
 import { SAMPLE_NOTES } from '@/lib/samples';
 
-const FEATURES = [
-  {
-    icon: FileText,
-    title: 'Ringkasan Stabilo Otomatis',
-    desc: 'Catatan panjang diringkas jadi 3–5 poin inti dengan kata kunci penting yang langsung ditandai stabilo.',
-    badge: 'Fokus Inti',
-  },
-  {
-    icon: HelpCircle,
-    title: '5 Soal Kuis & Pembahasan',
-    desc: 'Uji pemahaman langsung dengan soal pilihan ganda, skor otomatis, dan alasan mengapa jawaban itu benar.',
-    badge: 'Active Recall',
-  },
-  {
-    icon: Layers,
-    title: 'Flashcard Interaktif 3D',
-    desc: 'Kartu istilah bolak-balik lengkap dengan mode acak dan pelacakan kartu yang sudah kamu hafal.',
-    badge: 'Hafalan Cepat',
-  },
-  {
-    icon: Camera,
-    title: 'Upload Foto Catatan & PDF',
-    desc: 'Malas mengetik? Unggah foto buku tulis, tangkapan layar, file PDF, atau berkas teks untuk langsung dibaca.',
-    badge: 'OCR AI',
-  },
-  {
-    icon: MessagesSquare,
-    title: 'Tanya AI Bebas & Tutor 24/7',
-    desc: 'Ngobrol bebas seperti ChatGPT, tanya soal PR langkah demi langkah, kirim foto soal, atau tanya lanjutan seputar catatan.',
-    badge: 'Chat Bebas',
-  },
-  {
-    icon: Baby,
-    title: 'Mode "Umur 10 Tahun"',
-    desc: 'Satu klik ubah materi rumit SMA atau SMP jadi penjelasan bahasa sehari-hari yang super mudah dipahami.',
-    badge: 'Anti Bingung',
-  },
+const HIGHLIGHTS = [
+  { value: '< 10 dtk', label: 'Catatan jadi bahan belajar' },
+  { value: '3-in-1', label: 'Ringkasan, Kuis & Flashcard' },
+  { value: '8 Lencana', label: 'Timer Fokus, EXP & Streak' },
+  { value: 'Rp0', label: 'Langsung pakai tanpa login' },
 ];
 
 const STEPS = [
@@ -163,47 +128,90 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* BENTO FITUR */}
+      {/* ANGKA KEUNGGULAN CEPAT */}
       <section className="page-shell">
-        <div className="mb-8 max-w-2xl space-y-2">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {HIGHLIGHTS.map((stat) => (
+            <div
+              key={stat.value}
+              className="studio-card rounded-2xl px-4 py-4 text-center"
+            >
+              <p className="font-heading text-2xl font-extrabold tracking-tight text-[var(--accent-ink)] sm:text-3xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* INTERACTIVE FEATURE EXPLORER */}
+      <section className="page-shell">
+        <div className="mb-6 max-w-2xl space-y-2">
           <p className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--accent-ink)]">
-            Kenapa StudyBuddy?
+            Eksplorasi Fitur Interaktif
           </p>
           <h2 className="font-heading text-2xl font-extrabold text-[var(--ink-primary)] sm:text-3xl">
             Satu catatan mentah jadi paket belajar lengkap
           </h2>
           <p className="text-sm text-[var(--ink-secondary)]">
-            Dirancang khusus untuk metode belajar aktif (active recall) agar materi lebih cepat menempel sebelum ulangan harian maupun ujian sekolah.
+            Klik tiap fitur di bawah untuk melihat dan mencoba langsung bagaimana StudyBuddy mengubah catatan sekolah menjadi latihan active recall yang seru.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((feat) => {
-            const Icon = feat.icon;
-            return (
-              <article
-                key={feat.title}
-                className="studio-card flex flex-col justify-between rounded-2xl p-5 transition-transform hover:-translate-y-0.5"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-ink)]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="rounded-full bg-[var(--bg-paper-alt)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink-muted)] border border-[var(--border-paper)]">
-                      {feat.badge}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-base font-bold text-[var(--ink-primary)]">
-                    {feat.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
-                    {feat.desc}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
+        <FeatureExplorer />
+      </section>
+
+      {/* PERBANDINGAN METODE BELAJAR */}
+      <section className="page-shell">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="studio-card rounded-3xl p-5 sm:p-6">
+            <span className="inline-flex rounded-full bg-[var(--bg-paper-alt)] px-3 py-1 text-[11px] font-bold text-[var(--ink-muted)] border border-[var(--border-paper)]">
+              Cara Belajar Lama
+            </span>
+            <h3 className="mt-3 font-heading text-lg font-extrabold text-[var(--ink-primary)]">
+              Membaca ulang catatan secara pasif
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+              <li className="flex items-start gap-2">
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+                <span>Cepat mengantuk dan merasa sudah paham padahal belum teruji.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+                <span>Harus merangkum &amp; membuat soal latihan sendiri yang makan waktu.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
+                <span>Tidak ada timer fokus terukur atau pelacakan progres belajar.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="studio-card rounded-3xl border-[var(--accent)]/40 p-5 sm:p-6">
+            <span className="inline-flex rounded-full bg-[var(--stabilo)] px-3 py-1 text-[11px] font-extrabold text-[var(--stabilo-ink)]">
+              Metode StudyBuddy AI
+            </span>
+            <h3 className="mt-3 font-heading text-lg font-extrabold text-[var(--ink-primary)]">
+              Active recall terstruktur dalam hitungan detik
+            </h3>
+            <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <span>Langsung dapat ringkasan stabilo + 5 kuis latihan + flashcard 3D.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <span>Foto buku tulis atau soal PR cukup diunggah, AI langsung menjelaskan.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <span>Dilengkapi Timer Fokus Pomodoro, Streak Freeze &amp; 8 lencana belajar.</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 

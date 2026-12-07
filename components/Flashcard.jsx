@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -11,6 +11,7 @@ import {
   RotateCcw,
   Shuffle,
 } from 'lucide-react';
+import { recordStudyAction } from '@/lib/gamification';
 
 export default function Flashcard({ cards = [] }) {
   const [deck, setDeck] = useState(cards);
@@ -19,6 +20,7 @@ export default function Flashcard({ cards = [] }) {
   const [mastered, setMastered] = useState({});
   const [showAll, setShowAll] = useState(false);
   const [unmasteredOnly, setUnmasteredOnly] = useState(false);
+  const rewardedCardsRef = useRef(new Set());
 
   if (!deck.length) {
     return null;
@@ -61,7 +63,12 @@ export default function Flashcard({ cards = [] }) {
   function toggleMastered() {
     if (!currentCard) return;
     const key = currentCard.depan;
-    setMastered((prev) => ({ ...prev, [key]: !prev[key] }));
+    const markingNow = !mastered[key];
+    setMastered((prev) => ({ ...prev, [key]: markingNow }));
+    if (markingNow && !rewardedCardsRef.current.has(key)) {
+      rewardedCardsRef.current.add(key);
+      recordStudyAction('flashcard');
+    }
     setIsFlipped(false);
   }
 

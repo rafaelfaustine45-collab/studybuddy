@@ -21,6 +21,7 @@ import { useApp } from '@/components/AppProvider';
 import { SAMPLE_NOTES, getSampleById } from '@/lib/samples';
 import { validateAndSanitizeStudyResult, validateNoteInput } from '@/lib/validation';
 import { decodeSharePayload } from '@/lib/share';
+import { recordStudyAction } from '@/lib/gamification';
 
 export default function StudyWorkspace({ initialSampleId = '' }) {
   const { user, authLoading, clearAuthNotice } = useApp();
@@ -116,6 +117,7 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
         setResultVersion((v) => v + 1);
         lastQuizAttemptRef.current = null;
         setPromptDismissed(false);
+        recordStudyAction('generate');
       } catch {
         setError({
           kode: 'OFFLINE',
@@ -369,6 +371,7 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
   }
 
   async function handleQuizComplete(skor, total) {
+    recordStudyAction('quiz', { skor, total });
     if (!user) return;
     if (!savedId || savedId === 'saved') {
       lastQuizAttemptRef.current = { skor, total };

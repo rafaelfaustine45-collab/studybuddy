@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { BRAND_LOGO_PATH } from '@/components/StudyBuddyLogo';
 
 export const alt = 'StudyBuddy AI — Tempel catatanmu, langsung dapat bahan belajar';
 export const size = { width: 1200, height: 630 };
@@ -29,19 +30,16 @@ export default function OpenGraphImage() {
         >
           <div
             style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: '14px',
-              backgroundColor: '#6d28d9',
-              color: '#ffffff',
+              width: '64px',
+              height: '52px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '28px',
-              fontWeight: 800,
             }}
           >
-            SB
+            <svg width="64" height="52" viewBox="0 0 400 320" fill="#13294b">
+              <path fillRule="evenodd" d={BRAND_LOGO_PATH} />
+            </svg>
           </div>
           <div style={{ display: 'flex', fontSize: '30px', fontWeight: 800 }}>
             StudyBuddy AI

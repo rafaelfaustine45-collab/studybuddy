@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { Bot, MessageSquareText, Send, User } from 'lucide-react';
+import { MessageSquareText, Send, User } from 'lucide-react';
 import ChatMessageContent from '@/components/ChatMessageContent';
+import StudyBuddyLogo from '@/components/StudyBuddyLogo';
 import { getSampleById } from '@/lib/samples';
+import { recordStudyAction } from '@/lib/gamification';
 
 export default function TutorChat({
   catatan,
@@ -31,6 +33,7 @@ export default function TutorChat({
 
     if (presetAnswer) {
       setMessages((prev) => [...prev, { role: 'assistant', text: presetAnswer }]);
+      recordStudyAction('ask');
       return;
     }
 
@@ -58,6 +61,7 @@ export default function TutorChat({
         return;
       }
       setMessages((prev) => [...prev, { role: 'assistant', text: payload.jawaban }]);
+      recordStudyAction('ask');
     } catch {
       setError('Gagal terhubung ke server Tutor AI.');
     } finally {
@@ -119,8 +123,8 @@ export default function TutorChat({
               }`}
             >
               {msg.role === 'assistant' && (
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white">
-                  <Bot className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
+                  <StudyBuddyLogo className="h-4 w-5" />
                 </span>
               )}
               <div
@@ -146,7 +150,9 @@ export default function TutorChat({
 
           {loading && (
             <div className="flex items-center gap-2 text-xs text-[var(--ink-muted)]">
-              <Bot className="h-4 w-4 animate-pulse text-[var(--accent)]" aria-hidden="true" />
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] text-[var(--ink-primary)]">
+                <StudyBuddyLogo className="h-3.5 w-4 animate-pulse" />
+              </span>
               <span>Tutor AI sedang menyiapkan penjelasan…</span>
             </div>
           )}

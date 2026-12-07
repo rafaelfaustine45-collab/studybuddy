@@ -20,6 +20,11 @@ import {
   tokenizeInlineContent,
   tokenizeMathExpression,
 } from '../lib/chat-format.js';
+import {
+  DEFAULT_PROGRESS,
+  applyStudyAction,
+  getLevelInfo,
+} from '../lib/gamification.js';
 
 test('countWords menghitung jumlah kata secara akurat', () => {
   assert.equal(countWords(''), 0);
@@ -233,4 +238,29 @@ test('tokenizeInlineContent membedakan rumus matematika dan angka harga dolar', 
   assert.ok(mathParts.some((p) => p.type === 'sup' && p.value === '2'));
   assert.ok(mathParts.some((p) => p.type === 'sub' && p.value === '2'));
   assert.ok(mathParts.some((p) => p.type === 'text' && p.value.includes('× √(9)')));
+});
+
+test('getLevelInfo dan applyStudyAction menghitung EXP, streak, freeze, dan lencana', () => {
+  assert.equal(getLevelInfo(0).level, 1);
+  assert.equal(getLevelInfo(100).level, 2);
+  assert.equal(getLevelInfo(240).level, 3);
+
+  const day1 = applyStudyAction(DEFAULT_PROGRESS, 'generate', {}, '2026-12-01');
+  assert.equal(day1.gainedExp, 25);
+  assert.equal(day1.nextState.streakDays, 1);
+  assert.ok(day1.newlyUnlocked.some((b) => b.id === 'langkah-pertama'));
+
+  // Hari ke-2 lanjut streak + kuis skor sempurna
+  const day2 = applyStudyAction(day1.nextState, 'quiz', { skor: 5, total: 5 }, '2026-12-02');
+  assert.equal(day2.gainedExp, 35);
+  assert.equal(day2.nextState.streakDays, 2);
+  assert.ok(day2.newlyUnlocked.some((b) => b.id === 'juara-kuis'));
+
+  // Melewati 1 hari (diff = 2) -> Streak Freeze otomatis aktif menjaga streak!
+  const day4 = applyStudyAction(day2.nextState, 'focus', { minutes: 25 }, '2026-12-04');
+  assert.equal(day4.usedFreeze, true);
+  assert.equal(day4.nextState.streakDays, 3);
+  assert.equal(day4.nextState.freezeCount, 0);
+  assert.ok(day4.newlyUnlocked.some((b) => b.id === 'master-fokus'));
+  assert.ok(day4.newlyUnlocked.some((b) => b.id === 'konsisten-3'));
 });
