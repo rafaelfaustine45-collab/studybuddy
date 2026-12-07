@@ -15,6 +15,7 @@ export default function SubjectSelect({
   onChange,
   disabled = false,
   align = 'left',
+  wrapperClassName = 'inline-block max-w-full',
   buttonClassName = '',
   menuWidthClassName = 'min-w-[180px]',
 }) {
@@ -52,7 +53,7 @@ export default function SubjectSelect({
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative inline-block">
+    <div ref={rootRef} className={`relative min-w-0 ${wrapperClassName}`}>
       <button
         id={id}
         type="button"
@@ -61,7 +62,7 @@ export default function SubjectSelect({
         aria-expanded={open}
         disabled={disabled}
         onClick={() => setOpen((prev) => !prev)}
-        className={`inline-flex items-center justify-between gap-1.5 rounded-lg text-xs font-bold text-[var(--ink-primary)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${buttonClassName}`}
+        className={`inline-flex max-w-full items-center justify-between gap-1.5 rounded-lg text-xs font-bold text-[var(--ink-primary)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${buttonClassName}`}
       >
         <span className="truncate">{selected?.label}</span>
         <ChevronDown

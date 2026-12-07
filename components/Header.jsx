@@ -7,6 +7,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   Award,
   BookOpen,
+  Code2,
   Flame,
   History,
   Home,
@@ -30,6 +31,7 @@ const NAV_LINKS = [
   { href: '/', label: 'Beranda', icon: Home },
   { href: '/tanya-ai', label: 'Tanya AI', icon: MessagesSquare },
   { href: '/belajar', label: 'Ruang Belajar', icon: Sparkles },
+  { href: '/kode', label: 'Lab Kode', icon: Code2 },
   { href: '/contoh', label: 'Contoh', icon: BookOpen },
   { href: '/riwayat', label: 'Riwayat', icon: History },
   { href: '/tentang', label: 'Tentang', icon: Info },
@@ -122,13 +124,13 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors xl:px-3 ${
+                className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-colors xl:px-2.5 ${
                   active
                     ? 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'
                     : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <Icon className="h-3.5 w-3.5 shrink-0 lg:hidden xl:block" aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             );
@@ -233,7 +235,7 @@ export default function Header() {
               className="hidden h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)] sm:inline-flex"
             >
               <LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Masuk Google</span>
+              <span>Masuk <span className="hidden xl:inline">Google</span></span>
             </button>
           )}
 

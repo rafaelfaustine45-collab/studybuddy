@@ -599,8 +599,8 @@ export default function FreeChatWorkspace() {
                   label: item === 'Umum' ? 'Topik Bebas' : item,
                 }))}
                 onChange={setMapel}
-                buttonClassName="h-8 border border-[var(--border-paper)] bg-[var(--bg-paper)] px-2.5 text-[11px] hover:bg-[var(--bg-muted)]"
-                menuWidthClassName="min-w-[175px]"
+                buttonClassName="h-8 max-w-[175px] sm:max-w-[240px] border border-[var(--border-paper)] bg-[var(--bg-paper)] px-2.5 text-[11px] hover:bg-[var(--bg-muted)]"
+                menuWidthClassName="min-w-[245px]"
               />
 
               <div className="inline-flex rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] p-0.5">

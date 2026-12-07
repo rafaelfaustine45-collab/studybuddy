@@ -160,7 +160,7 @@ export default function NoteInput({
 
         {/* Pemilih cepat variasi contoh saat mode contoh aktif */}
         {activeSampleId && (
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto whitespace-nowrap border-b border-[var(--border-paper)] bg-[var(--bg-paper)] px-4 py-2 text-xs">
+          <div className="no-scrollbar flex items-center gap-1 overflow-x-auto whitespace-nowrap border-b border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2 text-xs">
             <span className="shrink-0 text-[11px] font-semibold text-[var(--ink-muted)]">
               Contoh:
             </span>
@@ -175,13 +175,17 @@ export default function NoteInput({
                     onUseSample(sample.id);
                   }}
                   disabled={isLoading || extracting}
-                  className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors ${
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold transition-colors ${
                     active
                       ? 'bg-[var(--accent)] text-white shadow-2xs'
                       : 'border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
                   }`}
                 >
-                  {sample.mapel === 'Bahasa Indonesia' ? 'B. Indonesia' : sample.mapel}
+                  {sample.mapel === 'Bahasa Indonesia'
+                    ? 'B. Indonesia'
+                    : sample.mapel.startsWith('RPL')
+                      ? 'RPL'
+                      : sample.mapel}
                 </button>
               );
             })}
@@ -203,7 +207,7 @@ export default function NoteInput({
           onChange={(e) => onChange(e.target.value)}
           disabled={isLoading || extracting}
           rows={5}
-          placeholder="Tulis atau tempel catatan pelajaranmu di sini (minimal 3 kalimat). Misalnya materi IPA, IPS, Matematika, Sejarah, atau Bahasa Indonesia..."
+          placeholder="Tulis atau tempel catatan pelajaranmu di sini (minimal 3 kalimat). Misalnya materi IPA, Matematika, RPL, Sejarah, atau Bahasa Indonesia..."
           aria-describedby="catatan-counter catatan-privacy"
           className="notebook-lined min-h-[164px] w-full resize-y bg-transparent p-4 text-sm leading-8 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/75 focus:outline-none sm:min-h-[212px] sm:text-[15px]"
         />

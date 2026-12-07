@@ -32,8 +32,9 @@ export default function OptionsBar({
             options={ALLOWED_MAPEL}
             onChange={onMapelChange}
             disabled={disabled}
+            wrapperClassName="w-full flex-1 min-w-0"
             buttonClassName="h-7 w-full justify-between px-1 text-xs"
-            menuWidthClassName="min-w-[185px]"
+            menuWidthClassName="min-w-[245px]"
           />
         </div>
 

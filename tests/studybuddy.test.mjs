@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  ALLOWED_MAPEL,
   MAX_WORDS,
   countSentences,
   countWords,
@@ -25,6 +26,10 @@ import {
   applyStudyAction,
   getLevelInfo,
 } from '../lib/gamification.js';
+import {
+  CODE_TEMPLATES,
+  buildSandboxSrcdoc,
+} from '../lib/code-templates.js';
 
 test('countWords menghitung jumlah kata secara akurat', () => {
   assert.equal(countWords(''), 0);
@@ -143,6 +148,11 @@ test('normalizeOptions menormalkan mapel, jenjang, dan mode', () => {
     normalizeOptions({ mapel: 'IPA', jenjang: 'KULIAH', mode: 'aneh' }),
     { mapel: 'IPA', jenjang: 'SMP', mode: 'normal' }
   );
+  assert.ok(ALLOWED_MAPEL.includes('RPL (Rekayasa Perangkat Lunak)'));
+  assert.deepEqual(
+    normalizeOptions({ mapel: 'RPL (Rekayasa Perangkat Lunak)', jenjang: 'SMA', mode: 'normal' }),
+    { mapel: 'RPL (Rekayasa Perangkat Lunak)', jenjang: 'SMA', mode: 'normal' }
+  );
 });
 
 test('checkRateLimit mengizinkan 10 permintaan/menit dan memblokir permintaan ke-11 (T15)', () => {
@@ -164,7 +174,8 @@ test('checkRateLimit mengizinkan 10 permintaan/menit dan memblokir permintaan ke
 });
 
 test('semua SAMPLE_NOTES valid dan siap dipakai offline tanpa AI (T2)', () => {
-  assert.ok(SAMPLE_NOTES.length >= 6);
+  assert.ok(SAMPLE_NOTES.length >= 7);
+  assert.ok(SAMPLE_NOTES.some((s) => s.id === 'rpl-basis-data'));
   for (const sample of SAMPLE_NOTES) {
     const noteCheck = validateNoteInput(sample.catatan);
     assert.equal(noteCheck.valid, true, `Sample ${sample.id} harus lolos validasi catatan`);
@@ -263,4 +274,23 @@ test('getLevelInfo dan applyStudyAction menghitung EXP, streak, freeze, dan lenc
   assert.equal(day4.nextState.freezeCount, 0);
   assert.ok(day4.newlyUnlocked.some((b) => b.id === 'master-fokus'));
   assert.ok(day4.newlyUnlocked.some((b) => b.id === 'konsisten-3'));
+});
+
+test('CODE_TEMPLATES lengkap dan buildSandboxSrcdoc mengisolasi tag script secara aman', () => {
+  assert.ok(CODE_TEMPLATES.length >= 4);
+  assert.ok(CODE_TEMPLATES.some((t) => t.language === 'web'));
+  assert.ok(CODE_TEMPLATES.some((t) => t.language === 'js'));
+  assert.ok(CODE_TEMPLATES.some((t) => t.language === 'python'));
+
+  const doc = buildSandboxSrcdoc({
+    mode: 'web',
+    html: '<h1>Hai</h1>',
+    css: 'h1{color:red}</style>',
+    js: 'console.log("</script>");',
+    runId: 42,
+  });
+  assert.ok(doc.includes('RUN_ID = 42'));
+  assert.ok(doc.includes('<\\/script>'));
+  assert.ok(doc.includes('<\\/style>'));
+  assert.ok(doc.includes('<h1>Hai</h1>'));
 });

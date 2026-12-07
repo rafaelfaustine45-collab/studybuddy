@@ -6,7 +6,7 @@ import StudyBuddyLogo from '@/components/StudyBuddyLogo';
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname === '/tanya-ai') return null;
+  if (pathname === '/tanya-ai' || pathname === '/kode') return null;
 
   return (
     <footer className="mt-4 border-t border-[var(--border-paper)] bg-[var(--bg-paper)]">
@@ -38,6 +38,11 @@ export default function Footer() {
             <li>
               <Link href="/belajar" className="hover:text-[var(--accent-ink)] hover:underline">
                 Ruang Belajar AI
+              </Link>
+            </li>
+            <li>
+              <Link href="/kode" className="hover:text-[var(--accent-ink)] hover:underline">
+                Lab Kode AI (Editor)
               </Link>
             </li>
             <li>

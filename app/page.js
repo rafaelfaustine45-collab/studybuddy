@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookMarked,
   CheckCircle2,
+  Code2,
   GraduationCap,
   MessagesSquare,
   ShieldCheck,
@@ -55,7 +56,9 @@ const FAQS = [
 ];
 
 export default function HomePage() {
-  const featuredSamples = SAMPLE_NOTES.slice(0, 6);
+  const featuredSamples = [0, 6, 3, 1, 2, 4]
+    .map((idx) => SAMPLE_NOTES[idx])
+    .filter(Boolean);
 
   return (
     <div className="space-y-10 pb-2 sm:space-y-12 sm:pb-4">
@@ -102,6 +105,14 @@ export default function HomePage() {
               >
                 <BookMarked className="h-4 w-4" aria-hidden="true" />
                 <span>Demo Instan</span>
+              </Link>
+
+              <Link
+                href="/kode"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3.5 py-2.5 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)]"
+              >
+                <Code2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                <span>Lab Kode</span>
               </Link>
             </div>
 
