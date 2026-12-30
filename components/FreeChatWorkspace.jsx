@@ -784,10 +784,12 @@ export default function FreeChatWorkspace() {
                 <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.92" />
               </linearGradient>
             </defs>
-            {/* Lapisan salju tipis alami: agak tebal di kiri & kanan, tipis di tengah, menumpuk sedikit ke tepi atas textbox */}
+            {/* Lapisan salju tipis alami: terlihat jelas di mode siang & malam tanpa titik oval */}
             <path
               d="M4,8 C16,2 34,1 56,4 C74,6 88,3 110,5 C128,7 146,5 166,7 C185,9 208,6 226,8 C236,9 246,7 254,8 L18,12 C10,12 5,10 4,8 Z"
               fill="url(#snow-drift-grad)"
+              strokeWidth="0.7"
+              className="stroke-slate-300/80 dark:stroke-transparent"
             />
             <path
               d="M18,10 C32,12 54,15 68,11 C82,8 96,13 116,10 C138,8 162,12 184,9 C198,8 214,10 228,8 C206,7 180,6 150,7 C115,8 65,6 18,10 Z"
@@ -795,12 +797,17 @@ export default function FreeChatWorkspace() {
               opacity="0.75"
             />
             <path
+              d="M276,8 C294,6 312,6.5 328,7.5 C338,8 346,8.8 332,9.5 C312,10.2 290,9.5 276,8 Z"
+              fill="url(#snow-drift-grad)"
+              strokeWidth="0.6"
+              className="stroke-slate-300/70 dark:stroke-transparent"
+            />
+            <path
               d="M372,8 C392,5 415,6 438,4 C462,2 484,5 508,3 C532,1 562,2 586,6 C593,7 596,9 594,10 C584,12 566,11 548,13 C530,15 516,10 496,11 C474,12 454,9 430,10 C408,11 388,9 372,8 Z"
               fill="url(#snow-drift-grad)"
+              strokeWidth="0.7"
+              className="stroke-slate-300/80 dark:stroke-transparent"
             />
-            <circle cx="298" cy="7" r="1.7" fill="#ffffff" opacity="0.9" />
-            <circle cx="318" cy="8.5" r="1.3" fill="#f8fafc" opacity="0.85" />
-            <circle cx="342" cy="7.5" r="1.6" fill="#ffffff" opacity="0.88" />
           </svg>
         </div>
       )}
