@@ -1,9 +1,7 @@
 import Link from 'next/link';
 import {
   ArrowRight,
-  BookMarked,
   CheckCircle2,
-  Code2,
   GraduationCap,
   MessagesSquare,
   ShieldCheck,
@@ -97,22 +95,6 @@ export default function HomePage() {
               >
                 <Sparkles className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 <span>Ringkas &amp; Buat Kuis</span>
-              </Link>
-
-              <Link
-                href="/belajar?contoh=ipa-fotosintesis"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-3 text-xs font-bold text-[var(--accent-ink)] hover:underline"
-              >
-                <BookMarked className="h-4 w-4" aria-hidden="true" />
-                <span>Demo Instan</span>
-              </Link>
-
-              <Link
-                href="/kode"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3.5 py-2.5 text-xs font-bold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)]"
-              >
-                <Code2 className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                <span>Lab Kode</span>
               </Link>
             </div>
 
@@ -339,7 +321,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#5b21b6] to-[#7c3aed] p-5 text-white shadow-lg sm:p-7 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#5b21b6] to-[#7c3aed] p-5 text-white shadow-lg dark:border dark:border-[var(--border-paper)] dark:from-[#1f1f23] dark:to-[#18181a] sm:p-7 lg:col-span-5">
             <div className="space-y-3">
               <span className="inline-flex rounded-full bg-[#dcf97e] px-3 py-1 text-[11px] font-extrabold text-[#13294b]">
                 Siap Ulangan Besok?
@@ -347,7 +329,7 @@ export default function HomePage() {
               <h2 className="font-heading text-2xl font-extrabold leading-tight">
                 Mulai ubah catatanmu sekarang, tanpa daftar dulu.
               </h2>
-              <p className="text-xs leading-relaxed text-violet-100 sm:text-sm">
+              <p className="text-xs leading-relaxed text-violet-100 dark:text-[var(--ink-secondary)] sm:text-sm">
                 Cocok untuk pelajar SMP kelas 9 hingga SMA, maupun guru yang ingin menyiapkan kuis latihan cepat.
               </p>
             </div>
@@ -355,7 +337,7 @@ export default function HomePage() {
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
               <Link
                 href="/belajar"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-[#4c1d95] transition-colors hover:bg-violet-50 sm:text-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-[#4c1d95] transition-colors hover:bg-violet-50 dark:bg-[var(--accent)] dark:text-white dark:hover:bg-[var(--accent-hover)] sm:text-sm"
               >
                 <span>Buka Ruang Belajar</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

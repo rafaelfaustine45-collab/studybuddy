@@ -45,7 +45,7 @@ export const metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('studybuddy-theme');var d=t==='dark'||((!t||t==='system')&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}document.documentElement.classList.toggle('dark',Boolean(d));}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('studybuddy-theme');var d=t==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
@@ -54,14 +54,14 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`${bricolage.variable} ${instrument.variable}`}
     >
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-dvh flex-col">
         <Script id="studybuddy-theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>
         <AppProvider>
           <StudyToolsProvider>
             <Header />
-            <main className="w-full flex-1">{children}</main>
+            <main className="flex min-h-0 w-full flex-1 flex-col">{children}</main>
             <Footer />
           </StudyToolsProvider>
         </AppProvider>

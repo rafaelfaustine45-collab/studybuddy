@@ -181,7 +181,7 @@ export default function Header() {
             className="inline-flex h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-muted)]"
           >
             <Sun className="h-4 w-4 shrink-0 text-amber-500 dark:hidden" aria-hidden="true" />
-            <Moon className="hidden h-4 w-4 shrink-0 text-violet-400 dark:inline" aria-hidden="true" />
+            <Moon className="hidden h-4 w-4 shrink-0 text-zinc-200 dark:inline" aria-hidden="true" />
             <span className="hidden xl:inline">
               <span className="dark:hidden">Terang</span>
               <span className="hidden dark:inline">Gelap</span>

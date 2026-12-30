@@ -17,16 +17,16 @@ const THEME_EVENT = 'studybuddy-theme-change';
 const AppContext = createContext(null);
 
 function readStoredTheme() {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return 'light';
   try {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark' || saved === 'system') {
-      return saved;
+    if (saved === 'dark') {
+      return 'dark';
     }
   } catch {
     // Abaikan jika localStorage tidak tersedia
   }
-  return 'system';
+  return 'light';
 }
 
 function subscribeTheme(callback) {
@@ -45,18 +45,9 @@ function subscribeTheme(callback) {
 function applyThemeToDocument(theme) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  const prefersDark =
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = theme === 'dark';
 
-  const isDark = theme === 'dark' || (theme === 'system' && prefersDark);
-
-  if (theme === 'system') {
-    root.removeAttribute('data-theme');
-  } else {
-    root.setAttribute('data-theme', theme);
-  }
+  root.setAttribute('data-theme', isDark ? 'dark' : 'light');
   root.classList.toggle('dark', isDark);
 }
 
@@ -67,7 +58,7 @@ export function AppProvider({ children }) {
   const theme = useSyncExternalStore(
     subscribeTheme,
     readStoredTheme,
-    () => 'system'
+    () => 'light'
   );
 
   const [user, setUser] = useState(null);
@@ -91,17 +82,9 @@ export function AppProvider({ children }) {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Sinkronkan class/atribut dark mode dengan pengaturan saat ini & preferensi sistem
+  // Sinkronkan class/atribut dark mode dengan pengaturan saat ini
   useEffect(() => {
     applyThemeToDocument(theme);
-
-    if (theme !== 'system' || typeof window === 'undefined' || !window.matchMedia) {
-      return undefined;
-    }
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => applyThemeToDocument('system');
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
   }, [theme]);
 
   const setTheme = useCallback((nextTheme) => {

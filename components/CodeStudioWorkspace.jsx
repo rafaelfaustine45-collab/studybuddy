@@ -541,11 +541,11 @@ export default function CodeStudioWorkspace() {
             </div>
 
             {/* Area Penulisan Kode + Line Numbers */}
-            <div className="relative flex min-h-0 flex-1 overflow-hidden bg-[#fafafc] dark:bg-[#0d1117]">
+            <div className="relative flex min-h-0 flex-1 overflow-hidden bg-[#fafafc] dark:bg-[#131315]">
               <div
                 ref={gutterRef}
                 aria-hidden="true"
-                className="w-11 shrink-0 select-none overflow-hidden border-r border-[var(--border-paper)] bg-[var(--bg-paper-alt)] py-3 pr-2 text-right font-mono text-xs leading-6 text-[var(--ink-muted)] dark:bg-[#111722]"
+                className="w-11 shrink-0 select-none overflow-hidden border-r border-[var(--border-paper)] bg-[var(--bg-paper-alt)] py-3 pr-2 text-right font-mono text-xs leading-6 text-[var(--ink-muted)] dark:bg-[#19191c]"
               >
                 {Array.from({ length: lineCount }, (_, idx) => (
                   <div key={idx}>{idx + 1}</div>
@@ -568,7 +568,7 @@ export default function CodeStudioWorkspace() {
                   }
                 }}
                 placeholder="Tulis kodemu di sini..."
-                className="min-h-[320px] flex-1 resize-none overflow-auto bg-transparent p-3 font-mono text-[13px] leading-6 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none dark:text-[#e6edf3]"
+                className="min-h-[320px] flex-1 resize-none overflow-auto bg-transparent p-3 font-mono text-[13px] leading-6 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none dark:text-[#ececef]"
               />
             </div>
 
@@ -664,7 +664,7 @@ export default function CodeStudioWorkspace() {
 
                     {/* Panel Konsol Bawah (Penuh saat mode JavaScript, drawer saat mode Web) */}
                     <div
-                      className={`flex flex-col bg-[var(--bg-paper-alt)] dark:bg-[#0d1117] ${
+                      className={`flex flex-col bg-[var(--bg-paper-alt)] dark:bg-[#131315] ${
                         language === 'js'
                           ? 'min-h-0 flex-1'
                           : 'h-36 shrink-0 border-t border-[var(--border-paper)]'
