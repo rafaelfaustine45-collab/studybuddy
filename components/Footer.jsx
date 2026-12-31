@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import StudyBuddyLogo from '@/components/StudyBuddyLogo';
+import { useApp } from '@/components/AppProvider';
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname === '/tanya-ai' || pathname === '/kode') return null;
+  const { user } = useApp();
+  if (pathname === '/tanya-ai' || pathname === '/kode' || pathname === '/akun') return null;
 
   return (
     <footer className="mt-4 border-t border-[var(--border-paper)] bg-[var(--bg-paper)]">
@@ -50,11 +52,13 @@ export default function Footer() {
                 Galeri Contoh Materi
               </Link>
             </li>
-            <li>
-              <Link href="/riwayat" className="hover:text-[var(--accent-ink)] hover:underline">
-                Riwayat &amp; Skor Kuis
-              </Link>
-            </li>
+            {user && (
+              <li>
+                <Link href="/riwayat" className="hover:text-[var(--accent-ink)] hover:underline">
+                  Riwayat &amp; Skor Kuis
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
 
@@ -63,6 +67,11 @@ export default function Footer() {
             Privasi &amp; Info
           </p>
           <ul className="space-y-1.5 text-xs text-[var(--ink-secondary)]">
+            <li>
+              <Link href="/akun" className="hover:text-[var(--accent-ink)] hover:underline">
+                Menu Akun &amp; Preferensi
+              </Link>
+            </li>
             <li>
               <Link href="/tentang" className="hover:text-[var(--accent-ink)] hover:underline">
                 Tentang &amp; Privasi

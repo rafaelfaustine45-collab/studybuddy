@@ -35,6 +35,12 @@ import SubjectSelect from '@/components/SubjectSelect';
 import { useApp } from '@/components/AppProvider';
 import { ALLOWED_JENJANG, ALLOWED_MAPEL, validateNoteInput } from '@/lib/validation';
 import { recordStudyAction } from '@/lib/gamification';
+import {
+  DEFAULT_LOCAL_PROFILE,
+  getEffectiveProfile,
+  readStoredProfile,
+  subscribeProfile,
+} from '@/lib/profile';
 
 const STORAGE_KEY = 'studybuddy-free-chats-v1';
 const STORAGE_EVENT = 'studybuddy-chats-change';
@@ -333,14 +339,15 @@ export default function FreeChatWorkspace() {
     [filteredSessions, nowMs]
   );
 
-  const displayName =
-    user?.user_metadata?.full_name ||
-    user?.user_metadata?.name ||
-    user?.email?.split('@')[0] ||
-    'Pelajar';
+  const localProfile = useSyncExternalStore(
+    subscribeProfile,
+    readStoredProfile,
+    () => DEFAULT_LOCAL_PROFILE
+  );
+
+  const { displayName, avatarUrl } = getEffectiveProfile(user, localProfile);
   const firstName = displayName.split(' ')[0] || 'Pelajar';
   const userEmail = user?.email || 'Mode Tamu (tersimpan di browser)';
-  const avatarUrl = user?.user_metadata?.avatar_url || user?.user_metadata?.picture || '';
 
   function handleNewChat() {
     setSelectedSessionId('');
@@ -638,7 +645,7 @@ export default function FreeChatWorkspace() {
       </div>
 
       <nav aria-label="Pintasan ruang belajar" className="space-y-0.5 px-2.5 pb-3">
-        {SIDEBAR_NAV.map((item) => {
+        {SIDEBAR_NAV.filter((item) => item.href !== '/riwayat' || Boolean(user)).map((item) => {
           const Icon = item.icon;
           return (
             <Link
@@ -707,13 +714,18 @@ export default function FreeChatWorkspace() {
 
       <div className="border-t border-[var(--border-paper)]/80 p-3">
         <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--bg-paper)] px-2.5 py-2 shadow-2xs ring-1 ring-[var(--border-paper)]/80">
-          <div className="flex min-w-0 items-center gap-2.5">
+          <Link
+            href="/akun"
+            onClick={() => setMobileSidebarOpen(false)}
+            className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg py-0.5 transition-opacity hover:opacity-85"
+          >
             {avatarUrl ? (
               <Image
                 src={avatarUrl}
                 alt={displayName}
                 width={32}
                 height={32}
+                unoptimized
                 className="h-8 w-8 shrink-0 rounded-full object-cover"
               />
             ) : (
@@ -729,7 +741,7 @@ export default function FreeChatWorkspace() {
                 {userEmail}
               </p>
             </div>
-          </div>
+          </Link>
 
           {user ? (
             <button

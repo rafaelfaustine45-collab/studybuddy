@@ -19,9 +19,9 @@ export default function QuizCard({
   return (
     <article
       aria-label={`Soal nomor ${index + 1}`}
-      className="notebook-paper rounded-xl p-4 sm:p-5"
+      className="notebook-paper rounded-xl p-4"
     >
-      <div className="mb-3 flex items-start justify-between gap-2">
+      <div className="mb-2.5 flex items-start justify-between gap-2">
         <span className="inline-flex items-center rounded-md bg-[var(--accent-soft)] px-2.5 py-0.5 font-heading text-xs font-bold text-[var(--accent-ink)]">
           Soal {index + 1}
         </span>
@@ -49,11 +49,11 @@ export default function QuizCard({
         )}
       </div>
 
-      <h3 className="mb-3.5 text-[15px] font-semibold leading-snug text-[var(--ink-primary)]">
+      <h3 className="mb-3 text-[15px] font-semibold leading-snug text-[var(--ink-primary)]">
         {item.tanya}
       </h3>
 
-      <div role="radiogroup" aria-label={`Pilihan jawaban soal ${index + 1}`} className="space-y-2">
+      <div role="radiogroup" aria-label={`Pilihan jawaban soal ${index + 1}`} className="space-y-1.5">
         {item.opsi.map((opsiText, optIdx) => {
           const isSelected = selectedOption === optIdx;
           const isAnswer = item.jawaban === optIdx;
@@ -88,7 +88,7 @@ export default function QuizCard({
               aria-checked={isSelected}
               disabled={hasAnswered}
               onClick={() => onSelectOption(index, optIdx)}
-              className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left text-sm transition-colors disabled:cursor-default ${optionClass}`}
+              className={`flex w-full items-start gap-2.5 rounded-xl border p-2.5 text-left text-sm transition-colors disabled:cursor-default ${optionClass}`}
             >
               <span
                 aria-hidden="true"

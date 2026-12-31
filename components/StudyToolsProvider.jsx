@@ -144,10 +144,12 @@ export function StudyToolsProvider({ children }) {
       isTimerRunning: isRunning,
       secondsLeft,
       activePreset,
+      soundEnabled,
+      toggleSound: () => setSoundEnabled((prev) => !prev),
       openFocusModal: () => setFocusOpen(true),
       openProgressModal: () => setProgressOpen(true),
     }),
-    [progress, isRunning, secondsLeft, activePreset]
+    [progress, isRunning, secondsLeft, activePreset, soundEnabled]
   );
 
   return (

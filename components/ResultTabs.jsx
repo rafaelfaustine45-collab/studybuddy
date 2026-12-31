@@ -6,9 +6,12 @@ import {
   BookOpen,
   Bookmark,
   Check,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   HelpCircle,
   Layers,
+  LayoutGrid,
   Share2,
 } from 'lucide-react';
 import Summary from '@/components/Summary';
@@ -36,6 +39,8 @@ export default function ResultTabs({
 }) {
   const [activeTab, setActiveTab] = useState('ringkasan');
   const [answers, setAnswers] = useState({});
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [showAllQuiz, setShowAllQuiz] = useState(false);
   const [quizCompletedFired, setQuizCompletedFired] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
 
@@ -73,6 +78,7 @@ export default function ResultTabs({
 
   function handleResetQuiz() {
     setAnswers({});
+    setQuizIndex(0);
     setQuizCompletedFired(false);
   }
 
@@ -237,7 +243,7 @@ export default function ResultTabs({
         role="tabpanel"
         aria-labelledby="tab-kuis"
         hidden={activeTab !== 'kuis'}
-        className="space-y-4"
+        className="space-y-3.5"
       >
         {activeTab === 'kuis' && (
           <>
@@ -248,25 +254,113 @@ export default function ResultTabs({
               onReset={handleResetQuiz}
             />
 
-            <div className="space-y-4">
-              {kuis.map((item, idx) => (
-                <QuizCard
-                  key={idx}
-                  index={idx}
-                  item={item}
-                  selectedOption={answers[idx]}
-                  onSelectOption={handleSelectOption}
-                />
-              ))}
-            </div>
+            {kuis.length > 1 && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3.5 py-2.5 text-xs">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {kuis.map((q, idx) => {
+                    const ans = answers[idx];
+                    const isAnswered = ans !== undefined && ans !== null;
+                    const isRight = isAnswered && ans === q.jawaban;
+                    const isCurrent = !showAllQuiz && idx === Math.min(quizIndex, kuis.length - 1);
 
-            {answeredCount === kuis.length && kuis.length > 0 && (
-              <QuizScore
-                correctCount={correctCount}
-                totalCount={kuis.length}
-                answeredCount={answeredCount}
-                onReset={handleResetQuiz}
-              />
+                    let pillStyle =
+                      'border-[var(--border-paper)] bg-[var(--bg-paper)] text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]';
+                    if (isAnswered) {
+                      pillStyle = isRight
+                        ? 'border-[var(--success-border)] bg-[var(--success-bg)] text-[var(--success-ink)]'
+                        : 'border-[var(--danger-border)] bg-[var(--danger-bg)] text-[var(--danger-ink)]';
+                    } else if (isCurrent) {
+                      pillStyle =
+                        'border-[var(--accent)] bg-[var(--accent)] text-white';
+                    }
+
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          setShowAllQuiz(false);
+                          setQuizIndex(idx);
+                        }}
+                        aria-label={`Buka soal ${idx + 1}`}
+                        aria-current={isCurrent ? 'step' : undefined}
+                        className={`flex h-7 w-7 items-center justify-center rounded-lg border text-xs font-bold transition-all ${pillStyle} ${
+                          isCurrent && isAnswered ? 'ring-2 ring-[var(--accent)] ring-offset-1 ring-offset-[var(--bg-paper-alt)]' : ''
+                        }`}
+                      >
+                        {idx + 1}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowAllQuiz((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-muted)] hover:text-[var(--ink-primary)]"
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{showAllQuiz ? 'Mode per soal' : 'Lihat semua'}</span>
+                </button>
+              </div>
+            )}
+
+            {showAllQuiz ? (
+              <div className="space-y-4">
+                {kuis.map((item, idx) => (
+                  <QuizCard
+                    key={idx}
+                    index={idx}
+                    item={item}
+                    selectedOption={answers[idx]}
+                    onSelectOption={handleSelectOption}
+                  />
+                ))}
+              </div>
+            ) : (
+              kuis.length > 0 && (() => {
+                const safeIdx = Math.min(quizIndex, kuis.length - 1);
+                return (
+                  <div className="space-y-3">
+                    <QuizCard
+                      index={safeIdx}
+                      item={kuis[safeIdx]}
+                      selectedOption={answers[safeIdx]}
+                      onSelectOption={handleSelectOption}
+                    />
+
+                    {kuis.length > 1 && (
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          disabled={safeIdx === 0}
+                          onClick={() => setQuizIndex((prev) => Math.max(0, prev - 1))}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-muted)] disabled:cursor-not-allowed disabled:opacity-45"
+                        >
+                          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                          <span>Sebelumnya</span>
+                        </button>
+
+                        <span className="text-xs font-semibold text-[var(--ink-muted)]">
+                          Soal {safeIdx + 1} dari {kuis.length}
+                        </span>
+
+                        <button
+                          type="button"
+                          disabled={safeIdx >= kuis.length - 1}
+                          onClick={() =>
+                            setQuizIndex((prev) => Math.min(kuis.length - 1, prev + 1))
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                        >
+                          <span>Berikutnya</span>
+                          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()
             )}
           </>
         )}
