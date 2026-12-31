@@ -70,7 +70,6 @@ export default function RiwayatDetailPage({ params }) {
         setAttempts((prev) => [payload.attempt, ...prev]);
       }
     } catch {
-      // Abaikan jika gagal menyimpan skor
     }
   }
 

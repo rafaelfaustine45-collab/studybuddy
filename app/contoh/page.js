@@ -24,7 +24,6 @@ export default function ContohPage() {
 
   return (
     <div className="page-shell space-y-5 py-6 sm:py-8">
-      {/* Header halaman */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent-ink)]">
@@ -48,7 +47,6 @@ export default function ContohPage() {
         </Link>
       </div>
 
-      {/* Filter Jenjang & Mapel */}
       <div className="studio-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 text-xs font-bold text-[var(--ink-muted)]">Jenjang:</span>
@@ -87,7 +85,6 @@ export default function ContohPage() {
         </div>
       </div>
 
-      {/* Daftar Contoh */}
       {filtered.length === 0 ? (
         <div className="studio-card rounded-2xl p-8 text-center">
           <p className="font-heading text-base font-bold text-[var(--ink-primary)]">

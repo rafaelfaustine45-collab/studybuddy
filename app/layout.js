@@ -45,7 +45,11 @@ export const metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('studybuddy-theme');var d=t==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
+export const viewport = {
+  colorScheme: 'light',
+};
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('studybuddy-theme');var d=t==='dark';document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name="color-scheme"]');if(m){m.setAttribute('content',d?'dark only':'light only');}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (

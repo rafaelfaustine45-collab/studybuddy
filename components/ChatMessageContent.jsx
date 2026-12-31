@@ -70,10 +70,6 @@ function renderInline(text, depth = 0) {
   });
 }
 
-/**
- * Render balasan Markdown AI sebagai elemen React murni
- * (mendukung blok kode, rumus matematika, tabel, blockquote, heading, dan daftar).
- */
 export default function ChatMessageContent({ text, compact = false }) {
   const blocks = parseChatBlocks(text);
 

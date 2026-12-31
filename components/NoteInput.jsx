@@ -102,7 +102,6 @@ export default function NoteInput({
   return (
     <div className="space-y-3">
       <div className="studio-card overflow-hidden rounded-2xl">
-        {/* Toolbar atas kotak catatan */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-4 py-2.5">
           <label
             htmlFor="catatan-input"
@@ -158,7 +157,6 @@ export default function NoteInput({
           </div>
         </div>
 
-        {/* Pemilih cepat variasi contoh saat mode contoh aktif */}
         {activeSampleId && (
           <div className="no-scrollbar flex items-center gap-1 overflow-x-auto whitespace-nowrap border-b border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2 text-xs">
             <span className="shrink-0 text-[11px] font-semibold text-[var(--ink-muted)]">
@@ -212,7 +210,6 @@ export default function NoteInput({
           className="notebook-lined min-h-[164px] w-full resize-y bg-transparent p-4 text-sm leading-8 text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]/75 focus:outline-none sm:min-h-[212px] sm:text-[15px]"
         />
 
-        {/* Progress bar panjang kata */}
         <div className="h-1 w-full bg-[var(--bg-muted)]">
           <div
             className={`h-full transition-all ${

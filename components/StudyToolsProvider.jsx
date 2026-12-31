@@ -49,14 +49,9 @@ function playGentleChime() {
       osc.stop(startAt + 0.48);
     });
   } catch {
-    // Abaikan jika browser memblokir autoplay audio
   }
 }
 
-/**
- * Provides cross-page Pomodoro timer state, student EXP/streak state,
- * interactive modals, and non-blocking XP earned toasts.
- */
 export function StudyToolsProvider({ children }) {
   const progress = useSyncExternalStore(
     subscribeProgress,
@@ -82,7 +77,6 @@ export function StudyToolsProvider({ children }) {
     [presetId]
   );
 
-  // Tampilkan notifikasi kecil saat mendapat EXP atau lencana baru
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     let timer = null;
@@ -98,7 +92,6 @@ export function StudyToolsProvider({ children }) {
     };
   }, []);
 
-  // Jalankan timer berdasar waktu target agar akurat walau tab berpindah
   useEffect(() => {
     if (!isRunning) return undefined;
 

@@ -29,10 +29,6 @@ function formatClock(totalSeconds) {
   return `${mins}:${secs}`;
 }
 
-/**
- * Interactive Pomodoro Focus Room dialog with circular SVG progress ring,
- * duration presets, optional target note, and Web Audio chime toggle.
- */
 export function FocusModal({
   open,
   onClose,
@@ -105,7 +101,6 @@ export function FocusModal({
           </button>
         </div>
 
-        {/* Preset Durasi */}
         <div className="mb-5 grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] p-1">
           {presets.map((p) => {
             const active = p.id === presetId;
@@ -126,7 +121,6 @@ export function FocusModal({
           })}
         </div>
 
-        {/* Cincin Progress SVG */}
         <div className="my-2 flex flex-col items-center">
           <div className="relative flex h-40 w-40 items-center justify-center">
             <svg className="h-full w-full -rotate-90" viewBox="0 0 152 152" aria-hidden="true">
@@ -177,7 +171,6 @@ export function FocusModal({
           )}
         </div>
 
-        {/* Target sesi fokus */}
         <div className="mt-4 space-y-2">
           <label htmlFor="focus-goal-input" className="block text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
             Target Belajar Sesi Ini (Opsional)
@@ -193,7 +186,6 @@ export function FocusModal({
           />
         </div>
 
-        {/* Kontrol Play/Pause, Reset & Bell */}
         <div className="mt-5 flex items-center justify-between gap-2">
           <button
             type="button"
@@ -246,10 +238,6 @@ export function FocusModal({
   );
 }
 
-/**
- * Student Gamification & Progress Dialog: shows Level ring, EXP bar, Streak Freeze shield,
- * unlocked vs locked Study Badges, and recent study XP log.
- */
 export function ProgressModal({ open, onClose, progress }) {
   const [confirmReset, setConfirmReset] = useState(false);
 
@@ -309,7 +297,6 @@ export function ProgressModal({ open, onClose, progress }) {
         </div>
 
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
-          {/* Ringkasan Level, Streak & Freeze */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
             <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] p-4 sm:col-span-7">
               <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
@@ -373,7 +360,6 @@ export function ProgressModal({ open, onClose, progress }) {
             </div>
           </div>
 
-          {/* Statistik Angka Cepat */}
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {[
               { label: 'Catatan Diolah', val: progress.stats?.notesGenerated || 0 },
@@ -393,7 +379,6 @@ export function ProgressModal({ open, onClose, progress }) {
             ))}
           </div>
 
-          {/* 8 Lencana Pencapaian */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
               <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
@@ -440,7 +425,6 @@ export function ProgressModal({ open, onClose, progress }) {
             </div>
           </div>
 
-          {/* Aktivitas Terbaru + Reset */}
           {progress.recentLog?.length > 0 && (
             <div className="space-y-2">
               <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--ink-secondary)]">

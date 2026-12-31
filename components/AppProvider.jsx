@@ -24,7 +24,6 @@ function readStoredTheme() {
       return 'dark';
     }
   } catch {
-    // Abaikan jika localStorage tidak tersedia
   }
   return 'light';
 }
@@ -49,6 +48,11 @@ function applyThemeToDocument(theme) {
 
   root.setAttribute('data-theme', isDark ? 'dark' : 'light');
   root.classList.toggle('dark', isDark);
+
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) {
+    meta.setAttribute('content', isDark ? 'dark only' : 'light only');
+  }
 }
 
 export function AppProvider({ children }) {
@@ -65,7 +69,6 @@ export function AppProvider({ children }) {
   const [authLoading, setAuthLoading] = useState(supabaseConfigured);
   const [authNotice, setAuthNotice] = useState('');
 
-  // Tangkap parameter ?auth=cancelled atau ?auth=error setelah callback OAuth
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     const params = new URLSearchParams(window.location.search);
@@ -82,7 +85,6 @@ export function AppProvider({ children }) {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Sinkronkan class/atribut dark mode dengan pengaturan saat ini
   useEffect(() => {
     applyThemeToDocument(theme);
   }, [theme]);
@@ -91,7 +93,6 @@ export function AppProvider({ children }) {
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
-      // Abaikan jika gagal menyimpan
     }
     applyThemeToDocument(nextTheme);
     window.dispatchEvent(new Event(THEME_EVENT));
@@ -104,7 +105,6 @@ export function AppProvider({ children }) {
     setTheme(isCurrentlyDark ? 'light' : 'dark');
   }, [setTheme]);
 
-  // Pantau sesi login Google via Supabase Auth
   useEffect(() => {
     if (!supabase) return undefined;
 

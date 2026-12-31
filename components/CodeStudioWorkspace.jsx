@@ -47,7 +47,6 @@ export default function CodeStudioWorkspace() {
     python: CODE_TEMPLATES[3].python,
   });
 
-  // Jalankan preview awal dengan template default
   const [runState, setRunState] = useState({
     runId: 1,
     srcdoc: buildSandboxSrcdoc({
@@ -59,13 +58,12 @@ export default function CodeStudioWorkspace() {
     }),
   });
   const [consoleLogs, setConsoleLogs] = useState([]);
-  const [rightTab, setRightTab] = useState('preview'); // 'preview' | 'ai'
-  const [mobilePane, setMobilePane] = useState('editor'); // 'editor' | 'preview' | 'ai'
+  const [rightTab, setRightTab] = useState('preview');
+  const [mobilePane, setMobilePane] = useState('editor');
 
   const [cursorPos, setCursorPos] = useState({ line: 1, col: 1 });
   const [copied, setCopied] = useState(false);
 
-  // State Mentor Coding AI
   const [aiMode, setAiMode] = useState('normal');
   const [aiQuestion, setAiQuestion] = useState('');
   const [aiReply, setAiReply] = useState('');
@@ -83,7 +81,6 @@ export default function CodeStudioWorkspace() {
 
   const lineCount = useMemo(() => Math.max(1, activeCode.split('\n').length), [activeCode]);
 
-  // Pulihkan draf kode dari localStorage secara aman setelah hidrasi
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
@@ -119,14 +116,12 @@ export default function CodeStudioWorkspace() {
           }
         }
       } catch {
-        // Abaikan draf rusak
       }
     }, 0);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Simpan draf otomatis ke localStorage
   useEffect(() => {
     try {
       window.localStorage.setItem(
@@ -134,11 +129,9 @@ export default function CodeStudioWorkspace() {
         JSON.stringify({ language, templateId, files })
       );
     } catch {
-      // Abaikan jika penyimpanan penuh
     }
   }, [language, templateId, files]);
 
-  // Terima log konsol secara aman dari iframe sandbox
   useEffect(() => {
     function onMessage(ev) {
       if (
@@ -279,7 +272,6 @@ export default function CodeStudioWorkspace() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Abaikan jika clipboard ditolak
     }
   }
 
@@ -356,7 +348,6 @@ export default function CodeStudioWorkspace() {
   return (
     <div className="page-shell py-2.5 sm:py-3.5">
       <div className="flex flex-col gap-3 lg:h-[calc(100dvh-5.95rem)]">
-        {/* Toolbar Studio Kode Atas */}
         <div className="studio-card flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-3.5 py-2.5 sm:px-4">
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-2">
@@ -370,7 +361,6 @@ export default function CodeStudioWorkspace() {
               </div>
             </div>
 
-            {/* Pemilih Bahasa */}
             <div
               role="group"
               aria-label="Pilih bahasa pemrograman"
@@ -434,7 +424,6 @@ export default function CodeStudioWorkspace() {
           </div>
         </div>
 
-        {/* Toggle Pane Mobile (< lg) */}
         <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper)] p-1 lg:hidden">
           <button
             type="button"
@@ -477,16 +466,13 @@ export default function CodeStudioWorkspace() {
           </button>
         </div>
 
-        {/* AREA UTAMA 2 KOLOM: EDITOR + PREVIEW/AI */}
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-12">
-          {/* KOLOM KIRI: CODE EDITOR */}
           <section
             aria-label="Editor kode"
             className={`studio-card min-h-[420px] flex-col overflow-hidden rounded-2xl lg:col-span-6 lg:flex lg:min-h-0 ${
               mobilePane === 'editor' ? 'flex' : 'hidden'
             }`}
           >
-            {/* Header File Tabs & Aksi File */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3 py-2">
               <div className="flex items-center gap-1">
                 {language === 'web' ? (
@@ -540,7 +526,6 @@ export default function CodeStudioWorkspace() {
               </div>
             </div>
 
-            {/* Area Penulisan Kode + Line Numbers */}
             <div className="relative flex min-h-0 flex-1 overflow-hidden bg-[#fafafc] dark:bg-[#131315]">
               <div
                 ref={gutterRef}
@@ -572,7 +557,6 @@ export default function CodeStudioWorkspace() {
               />
             </div>
 
-            {/* Status Bar Bawah Editor */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--ink-muted)]">
               <span>
                 Ln {cursorPos.line}, Col {cursorPos.col} · {lineCount} baris
@@ -583,14 +567,12 @@ export default function CodeStudioWorkspace() {
             </div>
           </section>
 
-          {/* KOLOM KANAN: PREVIEW LIVE + KONSOL / MENTOR AI */}
           <section
             aria-label="Output dan Mentor AI Coding"
             className={`studio-card min-h-[420px] flex-col overflow-hidden rounded-2xl lg:col-span-6 lg:flex lg:min-h-0 ${
               mobilePane === 'preview' || mobilePane === 'ai' ? 'flex' : 'hidden'
             }`}
           >
-            {/* Header Tab Kanan */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3.5 py-2">
               <div className="flex items-center gap-1.5">
                 <button
@@ -640,7 +622,6 @@ export default function CodeStudioWorkspace() {
               )}
             </div>
 
-            {/* ISI TAB PREVIEW & KONSOL */}
             {rightTab === 'preview' && (
               <div className="flex min-h-0 flex-1 flex-col">
                 {isRunnable ? (
@@ -662,7 +643,6 @@ export default function CodeStudioWorkspace() {
                       />
                     </div>
 
-                    {/* Panel Konsol Bawah (Penuh saat mode JavaScript, drawer saat mode Web) */}
                     <div
                       className={`flex flex-col bg-[var(--bg-paper-alt)] dark:bg-[#131315] ${
                         language === 'js'
@@ -744,7 +724,6 @@ export default function CodeStudioWorkspace() {
               </div>
             )}
 
-            {/* ISI TAB MENTOR AI CODING */}
             {rightTab === 'ai' && (
               <div className="flex min-h-0 flex-1 flex-col">
                 <div className="flex flex-wrap gap-1.5 border-b border-[var(--border-paper)] bg-[var(--bg-paper)] px-3.5 py-2.5">

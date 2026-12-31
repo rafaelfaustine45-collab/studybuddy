@@ -60,7 +60,6 @@ export default function HomePage() {
 
   return (
     <div className="space-y-10 pb-2 sm:space-y-12 sm:pb-4">
-      {/* HERO SECTION */}
       <section className="hero-mesh border-b border-[var(--border-paper)]">
         <div className="page-shell grid grid-cols-1 items-center gap-7 py-8 sm:py-10 lg:grid-cols-12 lg:gap-10 lg:py-12">
           <div className="space-y-5 lg:col-span-6">
@@ -78,7 +77,6 @@ export default function HomePage() {
               Berhenti sekadar membaca ulang catatan mentah. Ubah foto atau teks catatan sekolah menjadi ringkasan inti, kuis latihan otomatis, flashcard, dan ruang tanya tutor dalam hitungan detik.
             </p>
 
-            {/* CTA Buttons */}
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/tanya-ai"
@@ -98,7 +96,6 @@ export default function HomePage() {
               </Link>
             </div>
 
-            {/* Trust badges */}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-medium text-[var(--ink-muted)]">
               <span className="inline-flex items-center gap-1.5">
                 <Zap className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
@@ -121,7 +118,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ANGKA KEUNGGULAN CEPAT */}
       <section className="page-shell">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {HIGHLIGHTS.map((stat) => (
@@ -140,7 +136,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* INTERACTIVE FEATURE EXPLORER */}
       <section className="page-shell">
         <div className="mb-6 max-w-2xl space-y-2">
           <p className="font-heading text-xs font-bold uppercase tracking-wider text-[var(--accent-ink)]">
@@ -157,7 +152,6 @@ export default function HomePage() {
         <FeatureExplorer />
       </section>
 
-      {/* PERBANDINGAN METODE BELAJAR */}
       <section className="page-shell">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="studio-card rounded-3xl p-5 sm:p-6">
@@ -208,7 +202,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CARA KERJA */}
       <section className="page-shell">
         <div className="studio-card rounded-3xl p-5 sm:p-8">
           <div className="mb-8 max-w-xl space-y-1.5">
@@ -241,7 +234,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* GALERI CONTOH MATERI */}
       <section className="page-shell">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-1">
@@ -297,7 +289,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FAQ + CTA BAWAH */}
       <section className="page-shell">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">

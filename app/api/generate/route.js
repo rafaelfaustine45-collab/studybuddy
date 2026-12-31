@@ -18,7 +18,6 @@ function errorResponse(status, kode, pesan, extraHeaders = {}) {
 
 export async function POST(request) {
   try {
-    // 1. Batasi ukuran body permintaan untuk mencegah penyalahgunaan
     const contentLength = Number(request.headers.get('content-length') || 0);
     if (contentLength > MAX_PAYLOAD_BYTES) {
       return errorResponse(
@@ -28,7 +27,6 @@ export async function POST(request) {
       );
     }
 
-    // 2. Periksa batas permintaan per IP (10 permintaan per menit)
     const clientIp = getClientIp(request);
     const rate = checkRateLimit(clientIp);
     if (!rate.allowed) {
@@ -40,7 +38,6 @@ export async function POST(request) {
       );
     }
 
-    // 3. Parse JSON body secara aman
     let body;
     try {
       const rawText = await request.text();
@@ -60,16 +57,13 @@ export async function POST(request) {
       );
     }
 
-    // 4. Validasi isi catatan
     const validation = validateNoteInput(body?.catatan);
     if (!validation.valid) {
       return errorResponse(validation.status, validation.kode, validation.pesan);
     }
 
-    // 5. Normalisasi pilihan mapel, jenjang, dan mode
     const options = normalizeOptions(body);
 
-    // 6. Panggil Gemini API di server
     const result = await generateStudyMaterials({
       catatan: body.catatan.trim(),
       ...options,

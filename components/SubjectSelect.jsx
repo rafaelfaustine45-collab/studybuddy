@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 
-/**
- * Custom accessible subject/option dropdown that matches StudyBuddy card styling
- * in both light and dark modes instead of relying on native OS select popups.
- */
 export default function SubjectSelect({
   id,
   ariaLabel,

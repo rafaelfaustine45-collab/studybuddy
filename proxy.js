@@ -28,7 +28,6 @@ export async function proxy(request) {
     },
   });
 
-  // Segarkan token sesi jika masih valid
   await supabase.auth.getUser().catch(() => null);
 
   return response;

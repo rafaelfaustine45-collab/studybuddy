@@ -49,7 +49,6 @@ export async function POST(request, context) {
       return errorResponse(400, 'INPUT_TIDAK_VALID', 'Nilai skor tidak valid.');
     }
 
-    // Pastikan study_set milik user saat ini
     const { data: ownedSet, error: lookupError } = await supabase
       .from('study_sets')
       .select('id')

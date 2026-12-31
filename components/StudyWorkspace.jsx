@@ -131,7 +131,6 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
     [clearAuthNotice]
   );
 
-  // Baca tautan bagikan (#share=...) atau kiriman dari Tanya AI (?from=chat)
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
 
@@ -167,7 +166,6 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
           return () => window.clearTimeout(timer);
         }
       } catch {
-        // Abaikan jika sessionStorage tidak valid
       }
     }
 
@@ -276,7 +274,6 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
         body: JSON.stringify({ skor, total }),
       });
     } catch {
-      // Abaikan diam-diam agar tidak mengganggu pengalaman belajar
     }
   }, []);
 
@@ -321,7 +318,6 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
     [recordQuizAttempt]
   );
 
-  // Simpan otomatis ke Riwayat setiap kali materi AI baru selesai dibuat saat sudah login
   useEffect(() => {
     if (
       authLoading ||
@@ -382,7 +378,6 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
 
   return (
     <div className="page-shell space-y-5 py-5 sm:py-6">
-      {/* Header Studio */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link
@@ -406,9 +401,7 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
         </Link>
       </div>
 
-      {/* Layout 2 Kolom Desktop / 1 Kolom Mobile */}
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-        {/* KOLOM KIRI: INPUT STUDIO */}
         <section
           aria-label="Panel input catatan"
           className="space-y-4 lg:sticky lg:top-20 lg:col-span-5"
@@ -434,7 +427,6 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
           />
         </section>
 
-        {/* KOLOM KANAN: HASIL & TUTOR AI */}
         <section aria-label="Panel hasil belajar" className="space-y-5 lg:col-span-7">
           {error && (
             <ErrorMessage
@@ -476,7 +468,6 @@ export default function StudyWorkspace({ initialSampleId = '' }) {
             </div>
           )}
 
-          {/* Keadaan Kosong Studio */}
           {!isLoading && !result && !error && (
             <div className="studio-card rounded-2xl p-5 sm:p-6">
               <div className="mb-4 flex items-center gap-2.5">

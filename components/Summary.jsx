@@ -37,7 +37,6 @@ export default function Summary({ points = [] }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Abaikan jika izin clipboard diblokir browser
     }
   }
 

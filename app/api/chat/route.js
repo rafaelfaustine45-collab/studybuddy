@@ -7,7 +7,7 @@ export const maxDuration = 25;
 
 const MAX_CHAT_TURNS = 20;
 const MAX_MESSAGE_CHARS = 4000;
-const MAX_IMAGE_BASE64_CHARS = 4_100_000; // ~3 MB gambar (aman di bawah batas 4,5 MB Vercel)
+const MAX_IMAGE_BASE64_CHARS = 4_100_000;
 const ALLOWED_IMAGE_MIME_TYPES = new Set([
   'image/jpeg',
   'image/png',

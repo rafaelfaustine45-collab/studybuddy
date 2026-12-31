@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
@@ -37,6 +37,39 @@ const NAV_LINKS = [
   { href: '/tentang', label: 'Tentang', icon: Info },
 ];
 
+const MOBILE_FEATURE_LINKS = [
+  {
+    href: '/tanya-ai',
+    label: 'Tanya AI',
+    desc: 'Chat bebas & foto soal',
+    icon: MessagesSquare,
+  },
+  {
+    href: '/belajar',
+    label: 'Ruang Belajar',
+    desc: 'Ringkas, kuis & kartu',
+    icon: Sparkles,
+  },
+  {
+    href: '/kode',
+    label: 'Lab Kode',
+    desc: 'Editor web & Python',
+    icon: Code2,
+  },
+  {
+    href: '/contoh',
+    label: 'Contoh Materi',
+    desc: 'Materi siap pakai',
+    icon: BookOpen,
+  },
+];
+
+const MOBILE_SECONDARY_LINKS = [
+  { href: '/', label: 'Beranda', icon: Home },
+  { href: '/riwayat', label: 'Riwayat', icon: History },
+  { href: '/tentang', label: 'Tentang', icon: Info },
+];
+
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
@@ -60,6 +93,17 @@ export default function Header() {
 
   const [avatarFailed, setAvatarFailed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const levelInfo = getLevelInfo(progress.exp);
   const clockLabel = `${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(
@@ -90,7 +134,6 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-paper)] bg-[var(--bg-paper)]/92 backdrop-blur-md">
       <div className="page-shell flex items-center justify-between gap-3 py-2.5">
-        {/* Brand */}
         <Link
           href="/"
           onClick={() => setMobileMenuOpen(false)}
@@ -112,7 +155,6 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Navigasi Desktop */}
         <nav
           aria-label="Navigasi utama"
           className="hidden items-center gap-0.5 lg:flex xl:gap-1"
@@ -137,7 +179,6 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Aksi Kanan (Fokus + Level/Streak + Tema + Auth + Tombol Menu Mobile) */}
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
@@ -239,13 +280,16 @@ export default function Header() {
             </button>
           )}
 
-          {/* Tombol Menu Mobile & Tablet */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] text-[var(--ink-primary)] lg:hidden"
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors lg:hidden ${
+              mobileMenuOpen
+                ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
+                : 'border-[var(--border-paper)] bg-[var(--bg-paper-alt)] text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]'
+            }`}
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -256,93 +300,162 @@ export default function Header() {
         </div>
       </div>
 
-          {/* Drawer Navigasi Mobile & Tablet */}
       {mobileMenuOpen && (
-        <div className="border-t border-[var(--border-paper)] bg-[var(--bg-paper)] px-4 py-3 sm:px-6 lg:hidden">
-          <div className="mb-3 grid grid-cols-2 gap-2 sm:hidden">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openFocusModal();
-              }}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3 py-2 text-xs font-bold text-[var(--ink-primary)]"
-            >
-              <Timer className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>{isTimerRunning ? clockLabel : 'Timer Fokus'}</span>
-            </button>
+        <div className="fixed inset-x-0 bottom-0 top-[57px] z-50 lg:hidden">
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+            className="absolute inset-0 bg-slate-950/35 backdrop-blur-[2px]"
+          />
 
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openProgressModal();
-              }}
-              className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3 py-2 text-xs font-bold text-[var(--ink-primary)]"
-            >
-              <Award className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>Lv.{levelInfo.level} · {progress.streakDays || 0} Streak</span>
-            </button>
-          </div>
-
-          <nav aria-label="Menu mobile" className="grid grid-cols-1 gap-1">
-            {NAV_LINKS.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                    active
-                      ? 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'
-                      : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
-                  }`}
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="mt-3 border-t border-[var(--border-paper)] pt-3 sm:hidden">
-            {user ? (
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span
-                    aria-hidden="true"
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-bold text-white"
-                  >
-                    {initialLetter}
-                  </span>
-                  <span className="truncate text-xs font-semibold text-[var(--ink-primary)]">
-                    {displayName}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-paper)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-secondary)]"
-                >
-                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Keluar</span>
-                </button>
-              </div>
-            ) : (
+          <div className="mobile-menu-enter relative mx-3 mt-2 max-h-[calc(100dvh-76px)] overflow-y-auto rounded-2xl border border-[var(--border-paper)] bg-[var(--bg-paper)]/98 p-3.5 shadow-2xl backdrop-blur-md sm:mx-6">
+            <div className="mb-3.5 grid grid-cols-2 gap-2 sm:hidden">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  signInWithGoogle();
+                  openFocusModal();
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-bold text-white"
+                className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                  isTimerRunning
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
+                    : 'border-[var(--border-paper)] bg-[var(--bg-paper-alt)] text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]'
+                }`}
               >
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                <span>Masuk dengan Google</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-paper)] text-[var(--accent)] ring-1 ring-[var(--border-paper)]">
+                  <Timer className={`h-3.5 w-3.5 ${isTimerRunning ? 'animate-pulse' : ''}`} aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-[11px] font-bold">
+                    {isTimerRunning ? clockLabel : 'Timer Fokus'}
+                  </span>
+                  <span className="block text-[10px] text-[var(--ink-muted)]">
+                    Pomodoro
+                  </span>
+                </span>
               </button>
-            )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openProgressModal();
+                }}
+                className="flex items-center gap-2 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-3 py-2.5 text-left text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-muted)]"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-paper)] text-[var(--accent)] ring-1 ring-[var(--border-paper)]">
+                  <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-[11px] font-bold">
+                    Lv.{levelInfo.level} · {progress.streakDays || 0} Streak
+                  </span>
+                  <span className="block text-[10px] text-[var(--ink-muted)]">
+                    Progres &amp; Lencana
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
+              Fitur Utama
+            </p>
+            <nav aria-label="Menu fitur utama mobile" className="grid grid-cols-2 gap-2">
+              {MOBILE_FEATURE_LINKS.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex flex-col gap-2 rounded-xl border p-3 transition-all ${
+                      active
+                        ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
+                        : 'border-[var(--border-paper)] bg-[var(--bg-paper-alt)]/75 text-[var(--ink-primary)] hover:bg-[var(--bg-muted)]'
+                    }`}
+                  >
+                    <span
+                      className={`flex h-8 w-8 items-center justify-center rounded-lg ${
+                        active
+                          ? 'bg-[var(--accent)] text-white'
+                          : 'bg-[var(--bg-paper)] text-[var(--accent)] ring-1 ring-[var(--border-paper)]'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <span className="block text-xs font-bold leading-tight">
+                        {item.label}
+                      </span>
+                      <span className="mt-0.5 block text-[10px] leading-snug text-[var(--ink-muted)]">
+                        {item.desc}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <nav aria-label="Menu navigasi lainnya" className="mt-2.5 grid grid-cols-3 gap-1.5">
+              {MOBILE_SECONDARY_LINKS.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                      active
+                        ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
+                        : 'border-[var(--border-paper)]/80 bg-[var(--bg-paper)] text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="mt-3 border-t border-[var(--border-paper)] pt-3 sm:hidden">
+              {user ? (
+                <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--bg-paper-alt)] px-3 py-2 ring-1 ring-[var(--border-paper)]">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-bold text-white"
+                    >
+                      {initialLetter}
+                    </span>
+                    <span className="truncate text-xs font-semibold text-[var(--ink-primary)]">
+                      {displayName}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-paper)] bg-[var(--bg-paper)] px-2.5 py-1.5 text-xs font-semibold text-[var(--ink-secondary)] hover:text-red-600"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Keluar</span>
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    signInWithGoogle();
+                  }}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)]"
+                >
+                  <LogIn className="h-4 w-4" aria-hidden="true" />
+                  <span>Masuk dengan Google</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

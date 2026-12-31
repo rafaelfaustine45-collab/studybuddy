@@ -16,7 +16,6 @@ export default function OptionsBar({
 
   return (
     <div className="studio-card relative z-20 space-y-2.5 rounded-2xl p-3 sm:p-3.5">
-      {/* Baris 1: Mapel & Jenjang sejajar ringkas */}
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-2.5">
         <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-2.5 py-1.5 sm:px-3">
           <label
@@ -70,7 +69,6 @@ export default function OptionsBar({
         </div>
       </div>
 
-      {/* Baris 2: Mode Umur 10 Tahun */}
       <button
         type="button"
         role="switch"

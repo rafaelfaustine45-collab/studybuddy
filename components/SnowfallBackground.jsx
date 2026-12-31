@@ -3,10 +3,6 @@
 import { useEffect, useRef } from 'react';
 import { useApp } from '@/components/AppProvider';
 
-/**
- * Latar belakang animasi salju turun lembut bertema musim dingin/Natal
- * dengan efek embusan angin halus saat kursor mendekat.
- */
 export default function SnowfallBackground({ subtle = false }) {
   const canvasRef = useRef(null);
   const { theme } = useApp();
@@ -39,7 +35,7 @@ export default function SnowfallBackground({ subtle = false }) {
     }
 
     function createFlake(w, h, randomY = true) {
-      const depth = 0.35 + Math.random() * 0.65; // kedalaman 0.35 (jauh) - 1.0 (dekat)
+      const depth = 0.35 + Math.random() * 0.65;
       return {
         x: Math.random() * w,
         y: randomY ? Math.random() * h : -10 - Math.random() * 20,
@@ -102,7 +98,6 @@ export default function SnowfallBackground({ subtle = false }) {
           f.swayPhase += f.swaySpeed;
           const swayVx = Math.sin(f.swayPhase) * f.swayAmp;
 
-          // Embusan angin lembut saat kursor mendekat
           if (pointer.active) {
             const dx = f.x - pointer.x;
             const dy = f.y - pointer.y;

@@ -123,7 +123,6 @@ function writeSessions(nextSessions) {
       window.dispatchEvent(new Event(STORAGE_EVENT));
       return;
     } catch {
-      // Coba varian yang lebih ringan jika kuota localStorage penuh
     }
   }
 }
@@ -559,7 +558,6 @@ export default function FreeChatWorkspace() {
       setCopiedIdx(idx);
       setTimeout(() => setCopiedIdx(-1), 2000);
     } catch {
-      // Abaikan jika clipboard ditolak
     }
   }
 
@@ -589,7 +587,6 @@ export default function FreeChatWorkspace() {
 
   const sidebarContent = (isMobile = false) => (
     <div className="flex h-full flex-col bg-[var(--bg-paper-alt)]">
-      {/* Header Sidebar */}
       <div className="flex items-center justify-between px-4 pb-3 pt-4">
         <div className="flex items-center gap-2.5">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-400 to-violet-600 text-white shadow-xs dark:from-zinc-700 dark:to-zinc-800">
@@ -614,7 +611,6 @@ export default function FreeChatWorkspace() {
         </button>
       </div>
 
-      {/* Tombol Chat Baru + Kolom Cari */}
       <div className="space-y-2.5 px-3.5 pb-3">
         <button
           type="button"
@@ -641,7 +637,6 @@ export default function FreeChatWorkspace() {
         </div>
       </div>
 
-      {/* Pintasan Fitur */}
       <nav aria-label="Pintasan ruang belajar" className="space-y-0.5 px-2.5 pb-3">
         {SIDEBAR_NAV.map((item) => {
           const Icon = item.icon;
@@ -659,7 +654,6 @@ export default function FreeChatWorkspace() {
         })}
       </nav>
 
-      {/* Daftar Riwayat Dikelompokkan Waktu */}
       <div className="min-h-0 flex-1 overflow-y-auto border-t border-[var(--border-paper)]/70 px-2.5 py-3">
         {groupedSessions.length === 0 ? (
           <p className="px-2.5 py-2 text-[11px] leading-relaxed text-[var(--ink-muted)]">
@@ -711,7 +705,6 @@ export default function FreeChatWorkspace() {
         )}
       </div>
 
-      {/* Profil Pengguna di Bawah Sidebar */}
       <div className="border-t border-[var(--border-paper)]/80 p-3">
         <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--bg-paper)] px-2.5 py-2 shadow-2xs ring-1 ring-[var(--border-paper)]/80">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -766,7 +759,6 @@ export default function FreeChatWorkspace() {
 
   const composerBox = (isEmptyState) => (
     <div className="relative w-full">
-      {/* Tumpukan Salju Tipis Realistis di Atas Textbox */}
       {isEmptyState && (
         <div
           aria-hidden="true"
@@ -784,7 +776,6 @@ export default function FreeChatWorkspace() {
                 <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.92" />
               </linearGradient>
             </defs>
-            {/* Lapisan salju tipis alami: terlihat jelas di mode siang & malam tanpa titik oval */}
             <path
               d="M4,8 C16,2 34,1 56,4 C74,6 88,3 110,5 C128,7 146,5 166,7 C185,9 208,6 226,8 C236,9 246,7 254,8 L18,12 C10,12 5,10 4,8 Z"
               fill="url(#snow-drift-grad)"
@@ -812,7 +803,6 @@ export default function FreeChatWorkspace() {
         </div>
       )}
 
-      {/* Kotak Composer Utama */}
       <div className="overflow-hidden rounded-2xl border border-violet-200/80 bg-[var(--bg-paper)] shadow-[0_10px_30px_-10px_rgba(109,40,217,0.14)] transition-shadow focus-within:border-[var(--accent)] focus-within:shadow-[0_12px_34px_-10px_rgba(109,40,217,0.22)] dark:border-[var(--border-paper)] dark:shadow-none dark:focus-within:shadow-none">
         {attachedImage && (
           <div className="px-4 pt-3">
@@ -854,7 +844,6 @@ export default function FreeChatWorkspace() {
           />
         </div>
 
-        {/* Baris Kontrol dalam Kotak Composer */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 pb-2.5 pt-1 sm:px-3.5 sm:pb-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
@@ -933,7 +922,6 @@ export default function FreeChatWorkspace() {
           : 'min-h-0 flex-1 overflow-hidden'
       }`}
     >
-      {/* SIDEBAR DESKTOP */}
       {sidebarOpen && (
         <aside
           aria-label="Daftar obrolan dan navigasi"
@@ -943,7 +931,6 @@ export default function FreeChatWorkspace() {
         </aside>
       )}
 
-        {/* DRAWER SIDEBAR MOBILE */}
         {mobileSidebarOpen && (
           <div className="fixed inset-0 z-50 flex lg:hidden">
             <div
@@ -957,14 +944,12 @@ export default function FreeChatWorkspace() {
           </div>
         )}
 
-        {/* KANVAS CHAT UTAMA */}
         <section
           aria-label="Ruang tanya AI bebas"
           className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--bg-paper)]"
         >
           <SnowfallBackground subtle={messages.length > 0} />
 
-          {/* Top Bar Minimalis */}
           <header className="relative z-10 flex shrink-0 items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
             <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
               {!sidebarOpen && (
@@ -1038,11 +1023,9 @@ export default function FreeChatWorkspace() {
             </div>
           </header>
 
-          {/* KONTEN UTAMA */}
           {messages.length === 0 ? (
             <div className="relative z-10 flex flex-1 flex-col overflow-y-auto px-3.5 pb-3 pt-4 sm:items-center sm:justify-center sm:px-8 sm:pb-5">
               <div className="my-auto flex w-full max-w-3xl flex-col items-center py-2 sm:my-0 sm:py-0">
-                {/* Bola Bercahaya */}
                 <div
                   aria-hidden="true"
                   className="ai-glow-orb mb-4 h-14 w-14 rounded-full sm:mb-5 sm:h-20 sm:w-20"
@@ -1055,7 +1038,6 @@ export default function FreeChatWorkspace() {
                   Mau belajar materi apa hari ini?
                 </h1>
 
-                {/* 3 Label Statis Fungsi StudyBuddy (di atas textbox) */}
                 <div className="mt-5 grid w-full grid-cols-1 gap-2 sm:mt-6 sm:grid-cols-3 sm:gap-2.5">
                   {CAPABILITY_LABELS.map((item) => {
                     const Icon = item.icon;
@@ -1081,7 +1063,6 @@ export default function FreeChatWorkspace() {
                 </div>
               </div>
 
-              {/* Textbox di bagian bawah */}
               <div className="mt-3 w-full max-w-3xl shrink-0 sm:mt-5">
                 {composerBox(true)}
                 <p className="mt-2.5 text-center text-[11px] text-[var(--ink-muted)]">

@@ -100,13 +100,11 @@ export default function ResultTabs({
       setShareCopied(true);
       setTimeout(() => setShareCopied(false), 2500);
     } catch {
-      // Abaikan jika clipboard gagal
     }
   }
 
   return (
     <section aria-label="Hasil bahan belajar" className="space-y-4">
-      {/* Bar info & aksi hasil */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {meta.isSample && (
@@ -176,7 +174,6 @@ export default function ResultTabs({
         </p>
       )}
 
-      {/* Navigasi Tab ARIA */}
       <div
         role="tablist"
         aria-label="Jenis bahan belajar"
@@ -226,7 +223,6 @@ export default function ResultTabs({
         })}
       </div>
 
-      {/* Konten Tab */}
       <div
         id="panel-ringkasan"
         role="tabpanel"

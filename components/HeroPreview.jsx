@@ -19,7 +19,6 @@ export default function HeroPreview() {
 
   return (
     <div className="studio-card relative overflow-hidden rounded-3xl">
-      {/* Bar jendela studio atas */}
       <div className="flex items-center justify-between gap-2 border-b border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-4 py-2.5 sm:px-5">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
@@ -35,7 +34,6 @@ export default function HeroPreview() {
       </div>
 
       <div className="p-4 sm:p-5">
-      {/* Sub-header materi */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 pb-1">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-ink)]">
@@ -52,7 +50,6 @@ export default function HeroPreview() {
         </div>
       </div>
 
-      {/* Tab Mini */}
       <div className="mb-3 grid grid-cols-3 gap-1 rounded-xl bg-[var(--bg-paper-alt)] p-1 text-xs">
         <button
           type="button"
@@ -94,7 +91,6 @@ export default function HeroPreview() {
         </button>
       </div>
 
-      {/* Konten Demo */}
       <div className="min-h-[210px] rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] p-4">
         {tab === 'ringkasan' && (
           <ul className="space-y-2.5 text-xs leading-relaxed text-[var(--ink-primary)] sm:text-[13px]">

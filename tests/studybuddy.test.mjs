@@ -45,9 +45,7 @@ test('countSentences membedakan catatan terlalu pendek dan valid', () => {
     countSentences('Kalimat pertama jelas. Kalimat kedua juga jelas. Kalimat ketiga lengkap.'),
     3
   );
-  // Angka ribuan dan penomoran daftar tidak memecah 1 kalimat menjadi beberapa kalimat
   assert.equal(countSentences('1. Batas maksimal adalah 3.000 kata di aplikasi ini'), 1);
-  // Catatan berpoin 3 baris dihitung 3 poin
   assert.equal(
     countSentences('- Klorofil menyerap cahaya matahari\n- Xilem mengangkut air dari akar\n- Floem menyalurkan glukosa'),
     3
@@ -168,7 +166,6 @@ test('checkRateLimit mengizinkan 10 permintaan/menit dan memblokir permintaan ke
   assert.equal(eleventh.allowed, false);
   assert.ok(eleventh.retryAfterSeconds > 0);
 
-  // Setelah jendela 60 detik lewat, permintaan kembali diizinkan
   const afterWindow = checkRateLimit('203.0.113.10', baseTime + 61_000, store);
   assert.equal(afterWindow.allowed, true);
 });
@@ -261,13 +258,11 @@ test('getLevelInfo dan applyStudyAction menghitung EXP, streak, freeze, dan lenc
   assert.equal(day1.nextState.streakDays, 1);
   assert.ok(day1.newlyUnlocked.some((b) => b.id === 'langkah-pertama'));
 
-  // Hari ke-2 lanjut streak + kuis skor sempurna
   const day2 = applyStudyAction(day1.nextState, 'quiz', { skor: 5, total: 5 }, '2026-12-02');
   assert.equal(day2.gainedExp, 35);
   assert.equal(day2.nextState.streakDays, 2);
   assert.ok(day2.newlyUnlocked.some((b) => b.id === 'juara-kuis'));
 
-  // Melewati 1 hari (diff = 2) -> Streak Freeze otomatis aktif menjaga streak!
   const day4 = applyStudyAction(day2.nextState, 'focus', { minutes: 25 }, '2026-12-04');
   assert.equal(day4.usedFreeze, true);
   assert.equal(day4.nextState.streakDays, 3);

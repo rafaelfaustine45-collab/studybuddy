@@ -199,7 +199,6 @@ export default function RiwayatPage() {
         </button>
       </div>
 
-      {/* Ringkasan Statistik Belajar */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="studio-card flex items-center gap-3 rounded-2xl p-4">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-ink)]">
@@ -260,7 +259,6 @@ export default function RiwayatPage() {
         />
       )}
 
-      {/* Pengelolaan Data Akun */}
       <section className="studio-card rounded-2xl border border-[var(--danger-border)]/35 p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">

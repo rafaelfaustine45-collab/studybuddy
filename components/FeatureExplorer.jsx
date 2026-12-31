@@ -76,10 +76,6 @@ const EXPLORER_ITEMS = [
   },
 ];
 
-/**
- * Two-column interactive feature explorer on the home page with studio-window chrome
- * and live interactive mini-demos for every core capability.
- */
 export default function FeatureExplorer() {
   const { openFocusModal, openProgressModal } = useStudyTools();
   const [activeId, setActiveId] = useState('ringkasan');
@@ -93,7 +89,6 @@ export default function FeatureExplorer() {
 
   return (
     <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-6">
-      {/* Kolom Kiri: Tab Fitur Interaktif */}
       <div className="space-y-2 lg:col-span-5" role="tablist" aria-label="Pilih fitur StudyBuddy AI">
         {EXPLORER_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -145,9 +140,7 @@ export default function FeatureExplorer() {
         })}
       </div>
 
-      {/* Kolom Kanan: Jendela Studio Preview Langsung */}
       <div className="studio-card flex flex-col justify-between overflow-hidden rounded-3xl lg:col-span-7">
-        {/* Studio Window Header Chrome */}
         <div className="flex items-center justify-between gap-2 border-b border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-5 py-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
@@ -162,7 +155,6 @@ export default function FeatureExplorer() {
           </span>
         </div>
 
-        {/* Isi Pratinjau (Tinggi konsisten tanpa ruang kosong berlebih) */}
         <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
           {activeId === 'ringkasan' && (
             <div className="space-y-4">
@@ -420,7 +412,6 @@ export default function FeatureExplorer() {
           )}
         </div>
 
-        {/* Footer Aksi Studio Preview */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-5 py-3 text-xs">
           <span className="text-[var(--ink-muted)]">
             Langsung bisa dicoba gratis tanpa wajib daftar dulu

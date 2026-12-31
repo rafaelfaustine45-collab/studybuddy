@@ -10,14 +10,12 @@ export default function LoadingSkeleton() {
         <span>Sedang menyusun ringkasan, kuis, dan flashcard…</span>
       </div>
 
-      {/* Kerangka Tab */}
       <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] p-1.5">
         <div className="h-10 animate-pulse rounded-lg bg-[var(--bg-muted)]" />
         <div className="h-10 animate-pulse rounded-lg bg-[var(--bg-muted)]/70" />
         <div className="h-10 animate-pulse rounded-lg bg-[var(--bg-muted)]/70" />
       </div>
 
-      {/* Kerangka Kertas Catatan */}
       <div className="notebook-paper notebook-margin space-y-4 rounded-xl p-5 sm:pl-12">
         <div className="h-5 w-44 animate-pulse rounded bg-[var(--bg-muted)]" />
         <div className="space-y-3">

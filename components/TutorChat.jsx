@@ -95,7 +95,6 @@ export default function TutorChat({
         </div>
       </div>
 
-      {/* Pertanyaan cepat untuk contoh bawaan */}
       {samplePresets.length > 0 && (
         <div className="mb-3 flex flex-wrap gap-1.5">
           {samplePresets.map((preset) => (
@@ -112,7 +111,6 @@ export default function TutorChat({
         </div>
       )}
 
-      {/* Riwayat tanya jawab */}
       {messages.length > 0 && (
         <div className="mb-3 max-h-64 space-y-2.5 overflow-y-auto rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] p-3">
           {messages.map((msg, idx) => (

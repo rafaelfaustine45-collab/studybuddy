@@ -7,7 +7,6 @@ export async function GET(request) {
   const oauthError = searchParams.get('error');
   const rawNext = searchParams.get('next') || '/';
 
-  // Lindungi dari open redirect: hanya izinkan path relatif internal
   const safeNext =
     rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/';
 

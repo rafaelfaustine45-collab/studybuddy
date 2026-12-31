@@ -76,7 +76,6 @@ export default function Flashcard({ cards = [] }) {
 
   return (
     <div className="space-y-4">
-      {/* Kontrol atas */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-paper)] bg-[var(--bg-paper-alt)] px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className="font-heading font-bold text-[var(--ink-primary)]">
@@ -187,7 +186,6 @@ export default function Flashcard({ cards = [] }) {
         </div>
       ) : (
         <>
-          {/* Kartu yang dapat dibalik dengan ketukan */}
           <div className="flashcard-perspective">
             <button
               type="button"
@@ -201,7 +199,6 @@ export default function Flashcard({ cards = [] }) {
               className="w-full cursor-pointer text-left focus-visible:rounded-2xl"
             >
               <div className={`flashcard-inner ${isFlipped ? 'is-flipped' : ''}`}>
-                {/* Sisi Depan */}
                 <div className="flashcard-face notebook-paper flex flex-col justify-between rounded-2xl p-6">
                   <div className="flex items-center justify-between text-xs font-semibold text-[var(--ink-muted)]">
                     <span className="uppercase tracking-wider">Istilah</span>
@@ -222,7 +219,6 @@ export default function Flashcard({ cards = [] }) {
                   </div>
                 </div>
 
-                {/* Sisi Belakang */}
                 <div className="flashcard-face flashcard-face-back notebook-paper flex flex-col justify-between rounded-2xl border-2 border-[var(--accent)]/40 bg-[var(--bg-paper-alt)] p-6">
                   <div className="flex items-center justify-between text-xs font-semibold text-[var(--accent-ink)]">
                     <span className="uppercase tracking-wider">Penjelasan</span>
@@ -249,7 +245,6 @@ export default function Flashcard({ cards = [] }) {
             </button>
           </div>
 
-          {/* Navigasi antar kartu */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
